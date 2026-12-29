@@ -15,8 +15,8 @@ export default function Home(){
  const card={background:"#fff",borderRadius:16,padding:20,boxShadow:"0 4px 20px rgba(11,44,74,.08)"};
  return <main style={{fontFamily:"Arial,sans-serif",background:BG,minHeight:"100vh",color:NAVY,display:"flex",flexWrap:"wrap"}}>
   <aside style={{background:NAVY,color:"#fff",padding:24,width:250,minHeight:"100vh",boxSizing:"border-box"}}>
-   <h2 style={{margin:"0 0 4px"}}>Smart Business <span style={{color:GOLD}}>360</span></h2>
-   <p style={{opacity:.85,fontSize:13}}>Powered by <a href="https://effectiveit.co.za" target="_blank" rel="noreferrer" style={{color:"#F2C94C",fontWeight:"bold"}}>Effective IT</a></p>
+   <img src="/effective-it-logo.png" alt="Effective IT" style={{width:150,background:"#fff",borderRadius:10,padding:6,marginBottom:12}}/><h2 style={{margin:"0 0 4px"}}>Smart Business <span style={{color:GOLD}}>360</span></h2>
+   <p style={{opacity:.85,fontSize:13}}>Effective IT<br/>Build. Manage. Grow.</p>
    <p style={{fontSize:12,opacity:.7}}>Démo — données fictives<br/>Kinshasa · USD/CDF 2 850</p>
    {roles.map(r=><button key={r} onClick={()=>setRole(r)} style={{display:"block",width:"100%",textAlign:"left",margin:"8px 0",padding:"12px 14px",borderRadius:10,border:"none",cursor:"pointer",fontWeight:"bold",background:role===r?CYAN:"rgba(255,255,255,.12)",color:"#fff"}}>{r}</button>)}
    <p style={{fontSize:12,opacity:.75,marginTop:24}}>From Vision to Execution<br/>From Supply to Customer Cash<br/>From Data to Profit</p>
@@ -41,6 +41,22 @@ export default function Home(){
      <p>Paiements : M-Pesa · Airtel Money · Orange Money · Banque</p>
     </div>
    </div>
-   <p style={{color:"#678",fontSize:13,marginTop:20}}>Smart Business 360 · Powered by <a href="https://effectiveit.co.za" target="_blank" rel="noreferrer">Effective IT</a> — Démonstration commerciale. Production : Next.js + NestJS + PostgreSQL + facture normalisée DGI.</p>
+   
+   <div style={{marginTop:28}}>
+    <h2>Pourquoi Smart Business 360 ?</h2>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:16}}>
+     {[["Contrôle de marge","Aucun devis à perte ne sort sans approbation."],["Facture normalisée","Conforme DGI, TVA 16/8/5/1%, QR fiscal."],["USD / CDF + Mobile Money","M-Pesa, Airtel, Orange, banque, espèces."],["5 tableaux de bord","CEO, Manager, Employé, Fournisseur, Client."],["Français d'abord","Conçu pour la RDC, prêt pour l'Afrique francophone."],["Mobile / WhatsApp","Approuvez en 1 clic, même avec une connexion faible."]].map(x=><div key={x[0]} style={card}><h3 style={{marginTop:0}}>{x[0]}</h3><p style={{color:"#567"}}>{x[1]}</p></div>)}
+    </div>
+    <h2 style={{marginTop:28}}>Tarifs</h2>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:16}}>
+     {[["Starter","$49/mois","Jusqu'à 5 utilisateurs · Devis, factures, paiements"],["Business","$149/mois","Jusqu'à 15 utilisateurs · Approbations, portails, tableaux de bord · Pilote fondateur : $89/mois"],["Professional","$349/mois","Jusqu'à 40 utilisateurs · Multi-sites, approbations avancées, API"]].map(x=><div key={x[0]} style={{...card,borderTop:"5px solid "+GOLD}}><h3 style={{marginTop:0}}>{x[0]}</h3><h2>{x[1]}</h2><p style={{color:"#567"}}>{x[2]}</p></div>)}
+    </div>
+    <div style={{...card,marginTop:20,textAlign:"center",background:NAVY,color:"#fff"}}>
+     <h2>Devenez Partenaire Pilote Fondateur</h2>
+     <p>90 jours de pilote · Installation $300 · Prix verrouillé $89/mois pendant 24 mois</p>
+     <a href="https://wa.me/27835125040?text=Bonjour%2C%20je%20veux%20le%20pilote%20Smart%20Business%20360" target="_blank" rel="noreferrer" style={{display:"inline-block",background:"#25D366",color:"#fff",padding:"14px 24px",borderRadius:12,fontWeight:"bold",textDecoration:"none"}}>WhatsApp — Demander le pilote</a>
+    </div>
+   </div>
+<p style={{color:"#678",fontSize:13,marginTop:20}}>Smart Business 360 © Effective IT — Démonstration commerciale. Production : Next.js + NestJS + PostgreSQL + facture normalisée DGI.</p>
   </section></main>
 }
