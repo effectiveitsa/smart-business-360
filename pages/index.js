@@ -15,7 +15,7 @@ export default function Home(){
  const card={background:"#fff",borderRadius:16,padding:20,boxShadow:"0 4px 20px rgba(11,44,74,.08)"};
  return <main style={{fontFamily:"Arial,sans-serif",background:BG,minHeight:"100vh",color:NAVY,display:"flex",flexWrap:"wrap"}}>
   <aside style={{background:NAVY,color:"#fff",padding:24,width:250,minHeight:"100vh",boxSizing:"border-box"}}>
-   <img src="/effective-it-logo.png" alt="Effective IT" style={{width:150,background:"#fff",borderRadius:10,padding:6,marginBottom:12}}/><h2 style={{margin:"0 0 4px"}}>Smart Business <span style={{color:GOLD}}>360</span></h2>
+   <h2 style={{margin:"0 0 4px"}}>Smart Business <span style={{color:GOLD}}>360</span></h2>
    <p style={{opacity:.85,fontSize:13}}>Effective IT<br/>Build. Manage. Grow.</p>
    <p style={{fontSize:12,opacity:.7}}>Démo — données fictives<br/>Kinshasa · USD/CDF 2 850</p>
    {roles.map(r=><button key={r} onClick={()=>setRole(r)} style={{display:"block",width:"100%",textAlign:"left",margin:"8px 0",padding:"12px 14px",borderRadius:10,border:"none",cursor:"pointer",fontWeight:"bold",background:role===r?CYAN:"rgba(255,255,255,.12)",color:"#fff"}}>{r}</button>)}
