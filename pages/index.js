@@ -48,12 +48,12 @@ function Panel({type}){
  return null;
 }
 export default function Home(){
- const [role,setRole]=useState("CEO");const d=S[role];
+ const [role,setRole]=useState("CEO");const [menu,setMenu]=useState("Accueil");const d=S[role];
  const card={background:"#fff",borderRadius:14,padding:20,boxShadow:"0 2px 12px rgba(10,35,66,.07)"};
  return <main style={{fontFamily:"Arial,sans-serif",background:BG,minHeight:"100vh",color:NAVY,display:"flex"}}>
   <aside style={{background:NAVY,color:"#fff",width:230,padding:"22px 16px",boxSizing:"border-box",flexShrink:0}}>
    <div style={{display:"flex",gap:10,alignItems:"center",marginBottom:26}}><span style={{fontSize:34}}>🌀</span><b style={{fontSize:19,lineHeight:1.15}}>Smart<br/>Business 360</b></div>
-   {d.menu.map((m,i)=><div key={m} style={{padding:"11px 14px",borderRadius:9,margin:"4px 0",fontSize:15,background:i===0?BLUE:"transparent",fontWeight:i===0?"bold":"normal"}}>{m}</div>)}
+   {d.menu.map((m)=><button key={m} onClick={()=>setMenu(m)} style={{display:"block",width:"100%",textAlign:"left",color:"#fff",border:"none",cursor:"pointer",padding:"11px 14px",borderRadius:9,margin:"4px 0",fontSize:15,background:menu===m?BLUE:"transparent",fontWeight:menu===m?"bold":"normal"}}>{m}</button>)}
    <p style={{fontSize:12,opacity:.8,marginTop:28}}>Powered by <a href="https://effectiveit.co.za" target="_blank" rel="noreferrer" style={{color:"#F2C94C",fontWeight:"bold"}}>Effective IT</a></p>
   </aside>
   <section style={{flex:1,padding:"18px 26px",boxSizing:"border-box",minWidth:0}}>
@@ -61,8 +61,8 @@ export default function Home(){
     <span style={{background:NAVY,color:"#fff",fontWeight:"bold",fontSize:20,padding:"12px 34px",borderRadius:14,margin:"0 auto"}}>{d.pill}</span>
     <span style={{border:"1px solid #D5DEE9",background:"#fff",padding:"8px 14px",borderRadius:9}}>FR ▾</span><span>🔔</span><span>👤 <b>{role}</b></span>
    </div>
-   <div style={{display:"flex",gap:8,flexWrap:"wrap",margin:"16px 0 4px"}}>{Object.keys(S).map(r=><button key={r} onClick={()=>setRole(r)} style={{padding:"8px 16px",borderRadius:20,border:"1px solid #D5DEE9",cursor:"pointer",fontWeight:"bold",background:role===r?NAVY:"#fff",color:role===r?"#fff":NAVY}}>{r}</button>)}</div>
-   <p style={{color:"#567",fontSize:14}}>{d.crumb}</p>
+   <div style={{display:"flex",gap:8,flexWrap:"wrap",margin:"16px 0 4px"}}>{Object.keys(S).map(r=><button key={r} onClick={()=>{setRole(r);setMenu("Accueil")}} style={{padding:"8px 16px",borderRadius:20,border:"1px solid #D5DEE9",cursor:"pointer",fontWeight:"bold",background:role===r?NAVY:"#fff",color:role===r?"#fff":NAVY}}>{r}</button>)}</div>
+   <p style={{color:"#567",fontSize:14}}>{d.crumb}  &gt;  <b>{menu}</b></p>{menu!=="Accueil"&&<div style={{...card,marginBottom:16}}><h2 style={{marginTop:0}}>{menu}</h2><p style={{color:"#567"}}>Module {menu} — {role}. Données de démonstration liées au tableau de bord {role} : devis, commandes, factures normalisées, paiements USD/CDF et approbations selon la logique métier SB360.</p><button onClick={()=>setMenu("Accueil")} style={{background:BLUE,color:"#fff",border:"none",padding:"10px 18px",borderRadius:9,fontWeight:"bold",cursor:"pointer"}}>← Retour au tableau de bord</button></div>}
    {d.hello&&<div style={{...card,display:"flex",gap:16,alignItems:"center",marginBottom:16}}><span style={{fontSize:42}}>👤</span><div style={{flex:1}}><b style={{fontSize:19}}>{d.hello[0]}</b><div style={{color:"#567"}}>{d.hello[1]}</div></div><b>{d.hello[2]}</b></div>}
    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:16}}>
     {d.kpis.map(k=><div key={k[1]} style={{...card,display:"flex",gap:14,alignItems:"center"}}><span style={{fontSize:34}}>{k[0]}</span><div><div style={{fontSize:14}}>{k[1]}</div><b style={{fontSize:24}}>{k[2]}</b><div style={{fontSize:13,color:"#567"}}>{k[3]}</div></div></div>)}
