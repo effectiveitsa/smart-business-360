@@ -57,7 +57,7 @@ export default function Home(){
      <a href="https://wa.me/27835125040?text=Bonjour%2C%20je%20veux%20le%20pilote%20Smart%20Business%20360" target="_blank" rel="noreferrer" style={{display:"inline-block",background:"#25D366",color:"#fff",padding:"14px 24px",borderRadius:12,fontWeight:"bold",textDecoration:"none"}}>WhatsApp — Demander le pilote</a>
     </div>
    </div>
-<p style={{color:"#678",fontSize:13,marginTop:20}}>Smart Business 360 © Effective IT — Démonstration commerciale. Production : Next.js + NestJS + PostgreSQL + facture normalisée DGI.</p>
+   <p style={{color:"#678",fontSize:13,marginTop:20}}>Copyright � 2026 Smart Business 360</p>
   </section></main>
 }
 
