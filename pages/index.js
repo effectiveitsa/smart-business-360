@@ -1,83 +1,76 @@
 
 import {useState} from "react";
-const NAVY="#0B2C4A",CYAN="#0E7CC4",GOLD="#C9A227",BG="#EEF3F8",GREEN="#1E8449",RED="#C0392B",AMBER="#B7950B";
-const menus={
-CEO:["Accueil","Stratégie & Objectifs","Performance (KPI)","Finances","Opérations","Projets","Risques","Décisions","Rapports","Paramètres"],
-Manager:["Accueil","Mon équipe","Objectifs du département","Projets","Tâches","Approbations","Rapports","Paramètres"],
-"Employé":["Accueil","Mes tâches","Mes objectifs","Mes demandes","Messages","Formation","Paramètres"],
-Fournisseur:["Accueil","Commandes","Livraisons","Factures","Paiements","Messages","Paramètres"],
-Client:["Accueil","Mes commandes","Prestations","Factures & paiements","Réclamations","Messages","Paramètres"]};
-const heads={CEO:["Tableau de bord global","Vue d'ensemble de l'entreprise"],Manager:["Mon département","Opérations — performance de l'équipe"],"Employé":["Mon espace","Bonjour Jean — vos tâches du jour"],Fournisseur:["Mon portail fournisseur","Commandes, livraisons et paiements"],Client:["Mon compte client","Bonjour Madame Dupont — devis, factures et paiements"]};
-const kpis={
-CEO:[["💰","Chiffre d'affaires","$48,250","+12.5%"],["📈","Profitabilité","28.4%","Marge nette"],["🧾","Coûts","$34,540","-3.2%"],["🏦","Trésorerie","$36,900","Encaissements"]],
-Manager:[["🎯","Objectif département","82%","En bonne voie"],["✅","Tâches terminées","46/58","Cette semaine"],["📄","Devis en cours","9","$31,400"],["⏰","Retards","4","À traiter"]],
-"Employé":[["📋","Mes tâches","7","2 prioritaires"],["✅","Terminées","5","Aujourd'hui"],["🎯","Mon objectif","76%","Ce mois"],["✉️","Messages","3","Non lus"]],
-Fournisseur:[["📦","Bons de commande","5","En cours"],["🚚","À livrer","3","Cette semaine"],["💵","Factures payées","$18,200","Ce mois"],["⏳","En attente","$4,600","2 factures"]],
-Client:[["📄","Devis à approuver","2","$15,600"],["🧾","Factures dues","$7,420","1 en retard"],["💵","Payé ce mois","$12,400","Merci"],["📦","Commandes","4","En cours"]]};
-function Badge({t,c}){return <span style={{background:c,color:"#fff",padding:"3px 10px",borderRadius:20,fontSize:12,fontWeight:"bold"}}>{t}</span>}
-function Donut({v,label}){const r=42,c=2*Math.PI*r;return <div style={{textAlign:"center"}}><svg width="110" height="110"><circle cx="55" cy="55" r={r} fill="none" stroke="#E3EDF5" strokeWidth="12"/><circle cx="55" cy="55" r={r} fill="none" stroke={CYAN} strokeWidth="12" strokeDasharray={c*v/100+" "+c} transform="rotate(-90 55 55)" strokeLinecap="round"/><text x="55" y="60" textAnchor="middle" fontSize="20" fontWeight="bold" fill={NAVY}>{v}%</text></svg><div style={{fontSize:13,color:"#567"}}>{label}</div></div>}
-function Line(){const pts="0,90 50,70 100,78 150,45 200,55 250,25 300,35";return <svg viewBox="0 0 300 110" style={{width:"100%"}}><polyline points={pts} fill="none" stroke={CYAN} strokeWidth="3"/><polyline points={pts+" 300,110 0,110"} fill="rgba(14,124,196,.15)" stroke="none"/></svg>}
+const NAVY="#0A2342",BLUE="#1565D8",BG="#F4F7FB",GREEN="#2E9E5B",RED="#E05252",AMBER="#F2A93B";
+const S={
+CEO:{pill:"CEO — Tableau de bord global",crumb:"Accueil  >  Tableau de bord CEO",menu:["Accueil","Stratégie & Objectifs","Performance (KPI)","Finances","Opérations","Projets","Risques","Décisions","Rapports","Paramètres"],
+kpis:[["💰","Chiffre d'affaires","$2,45 M","+12% vs N-1"],["📈","Profitabilité","18,4%","Marge nette"],["💸","Coûts","$1,92 M","-4% vs budget"],["🏦","Trésorerie","$850 k","Solde actuel"]],
+panels:[["Performance globale (YTD)","LINE"],["Objectifs stratégiques","DONUT78"],["Principaux risques","RISKS"],["Décisions en attente (6)","DECISIONS"]]},
+Manager:{pill:"Manager — Mon département",crumb:"Accueil  >  Tableau de bord Manager",menu:["Accueil","Mon département","Équipe","Objectifs & KPI","Projets","Budget","Approbations","Alertes","Rapports"],
+kpis:[["🎯","Objectifs département","82%","Taux de réalisation"],["👥","Performance équipe","87%","Productivité"],["🪙","Budget (YTD)","$750 000","92% utilisé"],["📁","Projets en cours","5","(3 à risque)"]],
+panels:[["Avancement des objectifs","BARS1"],["Projets du département","PROJECTS"],["Alertes (4)","ALERTS"],["Approbations en attente (3)","APPROVALS"]]},
+"Employé":{pill:"Employé — Mon espace",crumb:"Accueil  >  Mon espace",menu:["Accueil","Mes tâches","Mes objectifs","Mon planning","Mes demandes","Formations","Mes documents","Aide"],
+hello:["Bonjour Jean,","Voici votre espace de travail pour aujourd'hui.","Mar. 21 Janv. 2025"],
+kpis:[["📋","Tâches du jour","5","(3 à compléter)"],["🎯","Objectifs","76%","Taux de réalisation"],["📅","Échéances","2","(cette semaine)"],["🔔","Notifications","3","(nouveaux)"]],
+panels:[["Mes tâches aujourd'hui","TASKS"],["Mes objectifs","BARS2"],["Mes échéances","DEADLINES"],["Mes demandes","REQUESTS"]]},
+Fournisseur:{pill:"Fournisseur — Mon portail",crumb:"Accueil  >  Espace Fournisseur",menu:["Accueil","Mes commandes","Livraisons","Factures","Messages","Performance","Documents","Mon profil"],
+kpis:[["🛒","Nouvelles commandes","3",""],["🚚","Livraisons en cours","4",""],["🧾","Factures en attente","2",""],["✉️","Messages non lus","5",""]],
+panels:[["Mes commandes récentes","PO"],["Suivi des livraisons","DONUT75"],["Mes factures","SUPINV"],["Messages récents","MSGS"]]},
+Client:{pill:"Client — Mon compte",crumb:"Accueil  >  Mon espace Client",menu:["Accueil","Mes commandes","Mes prestations","Mes factures","Mes paiements","Réclamations","Messages","Mon compte"],
+hello:["Bonjour Madame Dupont,","Bienvenue sur votre espace client.",""],
+kpis:[["🛒","Commandes","4","(1 en cours)"],["🛠️","Prestations","2","(1 en cours)"],["🧾","Factures","3","(1 en attente)"],["💳","Paiements","2","(à effectuer)"]],
+panels:[["Mes commandes récentes","SO"],["Mes prestations","PRESTA"],["Mes factures et paiements","CLINV"],["Mes réclamations","CLAIMS"]]}
+};
+function B({t,c}){return <span style={{background:c+"22",color:c,padding:"3px 10px",borderRadius:6,fontSize:12,fontWeight:"bold",whiteSpace:"nowrap"}}>{t}</span>}
+function Bars({rows}){return <div>{rows.map(r=><div key={r[0]} style={{display:"flex",alignItems:"center",gap:10,margin:"14px 0",fontSize:14}}><span style={{flex:1}}>{r[0]}</span><span style={{width:150,background:"#E6EDF5",borderRadius:8}}><span style={{display:"block",width:r[1]+"%",height:12,borderRadius:8,background:r[2]||GREEN}}/></span><b>{r[1]}%</b></div>)}</div>}
+function Rows({rows}){return <table style={{width:"100%",borderCollapse:"collapse",fontSize:14}}><tbody>{rows.map((r,i)=><tr key={i} style={{borderBottom:"1px solid #EEF3F8"}}>{r.map((c,j)=><td key={j} style={{padding:"10px 6px"}}>{c}</td>)}</tr>)}</tbody></table>}
+function Panel({type}){
+ const [done,setDone]=useState({});
+ const btn=(x)=>done[x]?<B t={done[x]} c={done[x]==="Approuvé"?GREEN:RED}/>:<span><button onClick={()=>setDone({...done,[x]:"Approuvé"})} style={{background:"#DFF3E6",color:GREEN,border:"none",padding:"7px 12px",borderRadius:6,fontWeight:"bold",cursor:"pointer",marginRight:6}}>Approuver</button><button onClick={()=>setDone({...done,[x]:"Rejeté"})} style={{background:"#FDE3E3",color:RED,border:"none",padding:"7px 12px",borderRadius:6,fontWeight:"bold",cursor:"pointer"}}>Rejeter</button></span>;
+ if(type==="LINE")return <div><svg viewBox="0 0 320 140" style={{width:"100%"}}>{[20,55,90,125].map(y=><line key={y} x1="0" y1={y} x2="320" y2={y} stroke="#E6EDF5"/>) }<polyline points="0,110 45,85 90,95 135,60 180,70 225,40 270,50 320,25" fill="none" stroke={BLUE} strokeWidth="3"/><polyline points="0,125 45,115 90,118 135,100 180,105 225,90 270,95 320,80" fill="none" stroke="#9CC3EE" strokeWidth="2"/></svg><small style={{color:"#678"}}>Janv. &nbsp; Mars &nbsp; Mai &nbsp; Juil. &nbsp; Sept. &nbsp; Nov.</small></div>;
+ if(type.startsWith("DONUT")){const v=type==="DONUT78"?78:75;const r=48,c=2*Math.PI*r;return <div style={{display:"flex",alignItems:"center",gap:20}}><svg width="130" height="130"><circle cx="65" cy="65" r={r} fill="none" stroke="#E6EDF5" strokeWidth="16"/><circle cx="65" cy="65" r={r} fill="none" stroke={GREEN} strokeWidth="16" strokeDasharray={c*v/100+" "+c} transform="rotate(-90 65 65)"/><text x="65" y="72" textAnchor="middle" fontSize="24" fontWeight="bold">{v}%</text></svg><div style={{fontSize:14}}>{v===78?<div>🟢 Atteints (12)<br/>🟡 En cours (5)<br/>🔴 En retard (2)</div>:<div><b>Livraisons à temps</b><br/>🟢 À temps (3)<br/>🔴 En retard (1)</div>}</div></div>}
+ if(type==="RISKS")return <Rows rows={[["Risque","Impact","Statut"],["Retard fournisseur clé","Élevé",<B t="En cours" c={RED}/>],["Augmentation des coûts","Moyen",<B t="Surveillé" c={AMBER}/>],["Pénurie de compétences","Moyen",<B t="Planifié" c={BLUE}/>]]}/>;
+ if(type==="DECISIONS")return <Rows rows={[["Investissement ligne de production",<B t="À décider" c={AMBER}/>],["Validation budget marketing Q2",<B t="À décider" c={AMBER}/>],["Recrutement directeur commercial",<B t="À décider" c={AMBER}/>]]}/>;
+ if(type==="BARS1")return <Bars rows={[["Améliorer la productivité",90],["Réduire les coûts opérationnels",76,BLUE],["Améliorer la qualité (taux NC)",85],["Satisfaction client (CSAT)",78]]}/>;
+ if(type==="BARS2")return <Bars rows={[["Productivité",80],["Qualité (taux NC)",92],["Respect des délais",75]]}/>;
+ if(type==="PROJECTS")return <Rows rows={[["Projet","Avancement","Statut"],["Modernisation ligne 1","85%",<B t="En cours" c={GREEN}/>],["Optimisation des coûts","60%",<B t="À risque" c={AMBER}/>],["Nouvelle prestation","30%",<B t="En retard" c={RED}/>]]}/>;
+ if(type==="ALERTS")return <div style={{fontSize:14,lineHeight:2.2}}>⚠️ Budget dépassé (Projet Optimisation)<br/>⚠️ Retard de livraison fournisseur<br/>⚠️ Ressources insuffisantes (Projet X)<br/>⚠️ Écart qualité au contrôle</div>;
+ if(type==="APPROVALS")return <div>{["Demande d'achat – Équipement $28 000","Heures supplémentaires – Équipe A","Modification planning projet"].map(x=><div key={x} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:"1px solid #EEF3F8",fontSize:14}}><span>{x}</span>{btn(x)}</div>)}</div>;
+ if(type==="TASKS")return <Rows rows={[["☐ Finaliser le rapport de production",<B t="Priorité Haute" c={RED}/>,"Aujourd'hui"],["☐ Contrôler la qualité – Lot A245",<B t="Moyenne" c={AMBER}/>,"Aujourd'hui"],["☐ Mettre à jour les données du projet",<B t="Moyenne" c={AMBER}/>,"Aujourd'hui"]]}/>;
+ if(type==="DEADLINES")return <Rows rows={[["📅 Réunion équipe","22 Janv."],["📅 Remise du rapport mensuel","24 Janv."]]}/>;
+ if(type==="REQUESTS")return <Rows rows={[["📄 Demande de congé",<B t="en attente" c={AMBER}/>],["📄 Demande de matériel",<B t="approuvée" c={GREEN}/>]]}/>;
+ if(type==="PO")return <Rows rows={[["N° Commande","Date","Montant","Statut"],["PO-45821","20 Janv. 2025","$48 000",<B t="Nouvelle" c={BLUE}/>],["PO-45809","18 Janv. 2025","$12 500",<B t="En préparation" c={AMBER}/>],["PO-45798","15 Janv. 2025","$25 000",<B t="En cours" c={GREEN}/>]]}/>;
+ if(type==="SUPINV")return <Rows rows={[["N° Facture","Montant","Échéance","Statut"],["INV-7789","$48 000","05 Févr.",<B t="En attente" c={AMBER}/>],["INV-7783","$12 500","28 Janv.",<B t="En attente" c={AMBER}/>],["INV-7776","$25 000","20 Janv.",<B t="Payée" c={GREEN}/>]]}/>;
+ if(type==="MSGS")return <Rows rows={[["✉️ Confirmation de commande PO-45521","20 Janv."],["✉️ Modification du délai – PO-45798","18 Janv."],["✉️ Demande de document qualité","17 Janv."]]}/>;
+ if(type==="SO")return <Rows rows={[["N° Commande","Date","Montant","Statut"],["SO-10245","18 Janv. 2025","$56 000",<B t="En cours" c={AMBER}/>],["SO-10228","10 Janv. 2025","$24 500",<B t="Livrée" c={GREEN}/>],["SO-10210","05 Janv. 2025","$17 000",<B t="Clôturée" c={BLUE}/>]]}/>;
+ if(type==="PRESTA")return <Rows rows={[["Maintenance équipement",<B t="En cours" c={AMBER}/>],["Support technique",<B t="Planifiée" c={BLUE}/>]]}/>;
+ if(type==="CLINV")return <Rows rows={[["Facture N°","Montant","Statut"],["INV-9832 · Fiscalisée ✓","$56 000",<B t="À payer" c={AMBER}/>],["INV-9821 · Fiscalisée ✓","$24 500",<B t="Payée" c={GREEN}/>],["INV-9815 · Fiscalisée ✓","$17 000",<B t="Payée" c={GREEN}/>]]}/>;
+ if(type==="CLAIMS")return <Rows rows={[["RC-5587 – Délai de livraison",<B t="En traitement" c={AMBER}/>],["RC-5579 – Conformité produit",<B t="Résolue" c={GREEN}/>]]}/>;
+ return null;
+}
 export default function Home(){
- const [role,setRole]=useState("CEO");const [menu,setMenu]=useState("Accueil");
- const [price,setPrice]=useState(10000);const [cost,setCost]=useState(7200);
- const [decided,setDecided]=useState({});
- const margin=price>0?(price-cost)/price*100:0;const blocked=margin<20;
- const card={background:"#fff",borderRadius:16,padding:20,boxShadow:"0 4px 20px rgba(11,44,74,.08)"};
- const table={width:"100%",borderCollapse:"collapse",fontSize:14};
- return <main style={{fontFamily:"Arial,sans-serif",background:BG,minHeight:"100vh",color:NAVY}}>
-  <header style={{background:NAVY,color:"#fff",padding:"14px 24px",display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:10,alignItems:"center"}}>
-   <div><b style={{fontSize:20}}>Smart Business <span style={{color:GOLD}}>360</span></b><div style={{fontSize:12,opacity:.85}}>Powered by <a href="https://effectiveit.co.za" target="_blank" rel="noreferrer" style={{color:"#F2C94C",fontWeight:"bold"}}>Effective IT</a></div></div>
-   <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{Object.keys(menus).map(r=><button key={r} onClick={()=>{setRole(r);setMenu("Accueil")}} style={{padding:"9px 16px",borderRadius:20,border:"none",cursor:"pointer",fontWeight:"bold",background:role===r?GOLD:"rgba(255,255,255,.15)",color:role===r?NAVY:"#fff"}}>{r}</button>)}</div>
-   <div style={{fontSize:13}}>FR · Kinshasa · USD/CDF 2 850 · 👤 {role}</div>
-  </header>
-  <div style={{display:"flex",flexWrap:"wrap"}}>
-   <aside style={{width:230,padding:20,boxSizing:"border-box"}}>
-    {menus[role].map(m=><button key={m} onClick={()=>setMenu(m)} style={{display:"block",width:"100%",textAlign:"left",margin:"6px 0",padding:"11px 14px",borderRadius:10,border:"none",cursor:"pointer",fontWeight:menu===m?"bold":"normal",background:menu===m?CYAN:"#fff",color:menu===m?"#fff":NAVY}}>{m}</button>)}
-    <p style={{fontSize:12,color:"#678",marginTop:20}}>From Vision to Execution<br/>From Supply to Customer Cash<br/>From Data to Profit</p>
-   </aside>
-   <section style={{flex:1,minWidth:320,padding:20,boxSizing:"border-box"}}>
-    <h1 style={{margin:"0 0 4px"}}>{role} — {heads[role][0]}</h1><p style={{marginTop:0,color:"#567"}}>{heads[role][1]} · {menu} · Démo, données fictives</p>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:16,margin:"16px 0"}}>
-     {kpis[role].map(k=><div key={k[1]} style={card}><div style={{fontSize:24}}>{k[0]}</div><small style={{color:"#678"}}>{k[1]}</small><h2 style={{margin:"6px 0 2px"}}>{k[2]}</h2><small style={{color:CYAN,fontWeight:"bold"}}>{k[3]}</small></div>)}
-    </div>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(320px,1fr))",gap:16}}>
-     <div style={card}><h3 style={{marginTop:0}}>Performance globale (YTD)</h3><Line/><p style={{color:"#567",fontSize:13}}>Stratégie → Personnes → Processus → Performance → Profit</p><Donut v={role==="Fournisseur"?75:78} label={role==="Fournisseur"?"Suivi des livraisons":"Objectifs stratégiques"}/></div>
-     <div style={card}><h3 style={{marginTop:0}}>Devis — Contrôle de marge</h3>
-      <label>Prix de vente USD<input type="number" value={price} onChange={e=>setPrice(+e.target.value)} style={{width:"100%",padding:10,margin:"6px 0 10px",boxSizing:"border-box"}}/></label>
-      <label>Coût direct USD<input type="number" value={cost} onChange={e=>setCost(+e.target.value)} style={{width:"100%",padding:10,margin:"6px 0 10px",boxSizing:"border-box"}}/></label>
-      <h2 style={{color:blocked?RED:GREEN}}>Marge : {margin.toFixed(1)}%</h2>
-      <p>{blocked?"⛔ Bloqué : marge inférieure à 20% — approbation Manager/CEO requise.":"✅ Autorisé : marge conforme, devis prêt à envoyer au client."}</p>
-      <h3>Factures normalisées</h3>
-      <p>INV-2026-001 — $12,400 — <Badge t="Fiscalisée ✓" c={GREEN}/> TVA 16%</p>
-      <p>INV-2026-002 — $5,800 — <Badge t="En attente de fiscalisation" c={AMBER}/></p>
-      <p style={{color:"#567"}}>Paiements : M-Pesa · Airtel Money · Orange Money · Banque · Espèces</p>
-     </div>
-    </div>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(320px,1fr))",gap:16,marginTop:16}}>
-     <div style={card}><h3 style={{marginTop:0}}>Principaux risques</h3><table style={table}><tbody>
-      {[["Retard de livraison fournisseur","Élevé",RED],["Facture en retard Client ABC","Élevé",RED],["Variation taux USD/CDF","Moyen",AMBER],["Stock faible","Moyen",AMBER]].map(r=><tr key={r[0]}><td style={{padding:8}}>{r[0]}</td><td><Badge t={r[1]} c={r[2]}/></td></tr>)}
-     </tbody></table></div>
-     <div style={card}><h3 style={{marginTop:0}}>Décisions / Approbations en attente</h3>
-      {["Devis DEV-104 — remise 15%","Bon de commande PO-88 — $6,200","Congé employé — 5 jours"].map(x=><div key={x} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0",borderBottom:"1px solid #EEF3F8"}}><span>{x}</span>{decided[x]?<Badge t={decided[x]} c={decided[x]==="Approuvé"?GREEN:RED}/>:<span><button onClick={()=>setDecided({...decided,[x]:"Approuvé"})} style={{background:GREEN,color:"#fff",border:"none",padding:"7px 12px",borderRadius:8,cursor:"pointer",marginRight:6}}>Approuver</button><button onClick={()=>setDecided({...decided,[x]:"Rejeté"})} style={{background:RED,color:"#fff",border:"none",padding:"7px 12px",borderRadius:8,cursor:"pointer"}}>Rejeter</button></span>}</div>)}
-     </div>
-     <div style={card}><h3 style={{marginTop:0}}>Projets du département</h3>
-      {[["Installation site Katanga",82,"En cours",CYAN],["Maintenance préventive",64,"À risque",AMBER],["Audit qualité",35,"En retard",RED]].map(p=><div key={p[0]} style={{margin:"12px 0"}}><div style={{display:"flex",justifyContent:"space-between"}}><span>{p[0]}</span><Badge t={p[2]} c={p[3]}/></div><div style={{background:"#E3EDF5",borderRadius:8,marginTop:6}}><div style={{width:p[1]+"%",background:p[3],height:12,borderRadius:8}}/></div><small>{p[1]}%</small></div>)}
-     </div>
-    </div>
-    <h2 style={{marginTop:28}}>Pourquoi Smart Business 360 ?</h2>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:16}}>
-     {[["Contrôle de marge","Aucun devis à perte ne sort sans approbation."],["Facture normalisée","Conforme DGI, TVA 16/8/5/1%, QR fiscal."],["USD / CDF + Mobile Money","M-Pesa, Airtel, Orange, banque, espèces."],["5 tableaux de bord","CEO, Manager, Employé, Fournisseur, Client."],["Français d'abord","Conçu pour la RDC, prêt pour l'Afrique francophone."],["Mobile / WhatsApp","Approuvez en 1 clic, même avec une connexion faible."]].map(x=><div key={x[0]} style={card}><h3 style={{marginTop:0}}>{x[0]}</h3><p style={{color:"#567"}}>{x[1]}</p></div>)}
-    </div>
-    <h2 style={{marginTop:28}}>Tarifs</h2>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:16}}>
-     {[["Starter","$49/mois","Jusqu'à 5 utilisateurs · Devis, factures, paiements"],["Business","$149/mois","Jusqu'à 15 utilisateurs · Approbations, portails, tableaux de bord · Pilote fondateur : $89/mois"],["Professional","$349/mois","Jusqu'à 40 utilisateurs · Multi-sites, approbations avancées, API"]].map(x=><div key={x[0]} style={{...card,borderTop:"5px solid "+GOLD}}><h3 style={{marginTop:0}}>{x[0]}</h3><h2>{x[1]}</h2><p style={{color:"#567"}}>{x[2]}</p></div>)}
-    </div>
-    <div style={{...card,marginTop:20,textAlign:"center",background:NAVY,color:"#fff"}}>
-     <h2>Devenez Partenaire Pilote Fondateur</h2><p>90 jours de pilote · Installation $300 · Prix verrouillé $89/mois pendant 24 mois</p>
-     <a href="https://wa.me/27835125040?text=Bonjour%2C%20je%20veux%20le%20pilote%20Smart%20Business%20360" target="_blank" rel="noreferrer" style={{display:"inline-block",background:"#25D366",color:"#fff",padding:"14px 24px",borderRadius:12,fontWeight:"bold",textDecoration:"none"}}>WhatsApp — Demander le pilote</a>
-    </div>
-    <p style={{color:"#678",fontSize:13,marginTop:20}}>Copyright (c) 2026 Smart Business 360</p>
-   </section>
-  </div>
+ const [role,setRole]=useState("CEO");const d=S[role];
+ const card={background:"#fff",borderRadius:14,padding:20,boxShadow:"0 2px 12px rgba(10,35,66,.07)"};
+ return <main style={{fontFamily:"Arial,sans-serif",background:BG,minHeight:"100vh",color:NAVY,display:"flex"}}>
+  <aside style={{background:NAVY,color:"#fff",width:230,padding:"22px 16px",boxSizing:"border-box",flexShrink:0}}>
+   <div style={{display:"flex",gap:10,alignItems:"center",marginBottom:26}}><span style={{fontSize:34}}>🌀</span><b style={{fontSize:19,lineHeight:1.15}}>Smart<br/>Business 360</b></div>
+   {d.menu.map((m,i)=><div key={m} style={{padding:"11px 14px",borderRadius:9,margin:"4px 0",fontSize:15,background:i===0?BLUE:"transparent",fontWeight:i===0?"bold":"normal"}}>{m}</div>)}
+   <p style={{fontSize:12,opacity:.8,marginTop:28}}>Powered by <a href="https://effectiveit.co.za" target="_blank" rel="noreferrer" style={{color:"#F2C94C",fontWeight:"bold"}}>Effective IT</a></p>
+  </aside>
+  <section style={{flex:1,padding:"18px 26px",boxSizing:"border-box",minWidth:0}}>
+   <div style={{display:"flex",alignItems:"center",gap:16,flexWrap:"wrap"}}>
+    <span style={{background:NAVY,color:"#fff",fontWeight:"bold",fontSize:20,padding:"12px 34px",borderRadius:14,margin:"0 auto"}}>{d.pill}</span>
+    <span style={{border:"1px solid #D5DEE9",background:"#fff",padding:"8px 14px",borderRadius:9}}>FR ▾</span><span>🔔</span><span>👤 <b>{role}</b></span>
+   </div>
+   <div style={{display:"flex",gap:8,flexWrap:"wrap",margin:"16px 0 4px"}}>{Object.keys(S).map(r=><button key={r} onClick={()=>setRole(r)} style={{padding:"8px 16px",borderRadius:20,border:"1px solid #D5DEE9",cursor:"pointer",fontWeight:"bold",background:role===r?NAVY:"#fff",color:role===r?"#fff":NAVY}}>{r}</button>)}</div>
+   <p style={{color:"#567",fontSize:14}}>{d.crumb}</p>
+   {d.hello&&<div style={{...card,display:"flex",gap:16,alignItems:"center",marginBottom:16}}><span style={{fontSize:42}}>👤</span><div style={{flex:1}}><b style={{fontSize:19}}>{d.hello[0]}</b><div style={{color:"#567"}}>{d.hello[1]}</div></div><b>{d.hello[2]}</b></div>}
+   <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:16}}>
+    {d.kpis.map(k=><div key={k[1]} style={{...card,display:"flex",gap:14,alignItems:"center"}}><span style={{fontSize:34}}>{k[0]}</span><div><div style={{fontSize:14}}>{k[1]}</div><b style={{fontSize:24}}>{k[2]}</b><div style={{fontSize:13,color:"#567"}}>{k[3]}</div></div></div>)}
+   </div>
+   <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(380px,1fr))",gap:16,marginTop:16}}>
+    {d.panels.map(p=><div key={p[0]} style={card}><h3 style={{marginTop:0}}>{p[0]}</h3><Panel type={p[1]}/></div>)}
+   </div>
+   <p style={{color:"#678",fontSize:13,marginTop:22}}>Copyright (c) 2026 Smart Business 360 · Démo, données fictives · USD/CDF</p>
+  </section>
  </main>
 }
