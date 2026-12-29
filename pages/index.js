@@ -16,7 +16,7 @@ export default function Home(){
  return <main style={{fontFamily:"Arial,sans-serif",background:BG,minHeight:"100vh",color:NAVY,display:"flex",flexWrap:"wrap"}}>
   <aside style={{background:NAVY,color:"#fff",padding:24,width:250,minHeight:"100vh",boxSizing:"border-box"}}>
    <h2 style={{margin:"0 0 4px"}}>Smart Business <span style={{color:GOLD}}>360</span></h2>
-   <p style={{opacity:.85,fontSize:13}}>Effective IT<br/>Build. Manage. Grow.</p>
+   <p style={{opacity:.85,fontSize:13}}>Powered by Effective IT</p>
    <p style={{fontSize:12,opacity:.7}}>Démo — données fictives<br/>Kinshasa · USD/CDF 2 850</p>
    {roles.map(r=><button key={r} onClick={()=>setRole(r)} style={{display:"block",width:"100%",textAlign:"left",margin:"8px 0",padding:"12px 14px",borderRadius:10,border:"none",cursor:"pointer",fontWeight:"bold",background:role===r?CYAN:"rgba(255,255,255,.12)",color:"#fff"}}>{r}</button>)}
    <p style={{fontSize:12,opacity:.75,marginTop:24}}>From Vision to Execution<br/>From Supply to Customer Cash<br/>From Data to Profit</p>
@@ -41,6 +41,6 @@ export default function Home(){
      <p>Paiements : M-Pesa · Airtel Money · Orange Money · Banque</p>
     </div>
    </div>
-   <p style={{color:"#678",fontSize:13,marginTop:20}}>Smart Business 360 © Effective IT — Démonstration commerciale. Production : Next.js + NestJS + PostgreSQL + facture normalisée DGI.</p>
+   <p style={{color:"#678",fontSize:13,marginTop:20}}>Smart Business 360 · Powered by Effective IT — Démonstration commerciale. Production : Next.js + NestJS + PostgreSQL + facture normalisée DGI.</p>
   </section></main>
 }
