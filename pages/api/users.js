@@ -1,6 +1,6 @@
 import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";import bcrypt from "bcryptjs";
 function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
-const sel={id:true,email:true,fullName:true,role:true,isActive:true,createdAt:true};
+const sel={id:true,email:true,fullName:true,role:true,isActive:true,clientId:true,supplierId:true,createdAt:true};
 export default async function handler(req,res){
  const u=auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
  if(u.role!=="CEO")return res.status(403).json({error:"Réservé au CEO"});
@@ -22,6 +22,8 @@ export default async function handler(req,res){
   if(!existing||existing.companyId!==u.companyId)return res.status(404).json({error:"Utilisateur introuvable"});
   if(existing.id===u.sub&&b.isActive===false)return res.status(400).json({error:"Vous ne pouvez pas désactiver votre propre compte CEO"});
   const data={};
+  if(b.clientId!==undefined){if(b.clientId){const c=await prisma.client.findUnique({where:{id:b.clientId}});if(!c||c.companyId!==u.companyId)return res.status(404).json({error:"Client introuvable"});}data.clientId=b.clientId||null;}
+  if(b.supplierId!==undefined){if(b.supplierId){const s=await prisma.supplier.findUnique({where:{id:b.supplierId}});if(!s||s.companyId!==u.companyId)return res.status(404).json({error:"Fournisseur introuvable"});}data.supplierId=b.supplierId||null;}
   if(typeof b.isActive==="boolean")data.isActive=b.isActive;
   if(b.password){if(b.password.length<8)return res.status(400).json({error:"Mot de passe 8 caractères minimum"});data.passwordHash=await bcrypt.hash(b.password,10);}
   const user=await prisma.user.update({where:{id:b.id},data,select:sel});

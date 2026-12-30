@@ -82,6 +82,8 @@ model User {
   companyId String
   company Company @relation(fields:[companyId],references:[id])
   departmentId String?
+  clientId String?
+  supplierId String?
   department Department? @relation(fields:[departmentId],references:[id])
   tasks Task[]
   approvals Approval[]
