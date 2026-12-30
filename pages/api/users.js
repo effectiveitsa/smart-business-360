@@ -1,0 +1,31 @@
+import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";import bcrypt from "bcryptjs";
+function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
+const sel={id:true,email:true,fullName:true,role:true,isActive:true,createdAt:true};
+export default async function handler(req,res){
+ const u=auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
+ if(u.role!=="CEO")return res.status(403).json({error:"Réservé au CEO"});
+ if(req.method==="GET"){const users=await prisma.user.findMany({where:{companyId:u.companyId},select:sel,orderBy:{createdAt:"asc"}});return res.json({users});}
+ if(req.method==="POST"){
+  const b=req.body||{};const email=String(b.email||"").toLowerCase().trim();
+  if(!b.fullName||!email||!b.password||b.password.length<8)return res.status(400).json({error:"Nom, email et mot de passe 8 caractères minimum requis"});
+  if(!["CEO","MANAGER","EMPLOYE","FOURNISSEUR","CLIENT"].includes(b.role))return res.status(400).json({error:"Rôle invalide"});
+  const exists=await prisma.user.findUnique({where:{email}});
+  if(exists)return res.status(400).json({error:"Email déjà utilisé"});
+  const data={fullName:b.fullName,companyId:u.companyId,role:b.role,isActive:true};
+  data.email=email;data.passwordHash=await bcrypt.hash(b.password,10);
+  const user=await prisma.user.create({data,select:sel});
+  return res.json({user});
+ }
+ if(req.method==="PATCH"){
+  const b=req.body||{};
+  const existing=await prisma.user.findUnique({where:{id:b.id}});
+  if(!existing||existing.companyId!==u.companyId)return res.status(404).json({error:"Utilisateur introuvable"});
+  if(existing.id===u.sub&&b.isActive===false)return res.status(400).json({error:"Vous ne pouvez pas désactiver votre propre compte CEO"});
+  const data={};
+  if(typeof b.isActive==="boolean")data.isActive=b.isActive;
+  if(b.password){if(b.password.length<8)return res.status(400).json({error:"Mot de passe 8 caractères minimum"});data.passwordHash=await bcrypt.hash(b.password,10);}
+  const user=await prisma.user.update({where:{id:b.id},data,select:sel});
+  return res.json({user});
+ }
+ return res.status(405).json({error:"Method not allowed"});
+}
