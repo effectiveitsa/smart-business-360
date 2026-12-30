@@ -1,0 +1,240 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CEO
+  MANAGER
+  EMPLOYE
+  FOURNISSEUR
+  CLIENT
+}
+
+enum QuoteStatus {
+  BROUILLON
+  EN_ATTENTE_APPROBATION
+  APPROUVE
+  REJETE
+  ENVOYE
+  ACCEPTE
+}
+
+enum OrderStatus {
+  NOUVELLE
+  EN_PREPARATION
+  EN_COURS
+  LIVREE
+  CLOTUREE
+}
+
+enum InvoiceStatus {
+  BROUILLON
+  EN_ATTENTE_FISCALISATION
+  FISCALISEE
+  A_PAYER
+  PAYEE
+  EN_RETARD
+}
+
+enum PaymentMethod {
+  MPESA
+  AIRTEL_MONEY
+  ORANGE_MONEY
+  BANQUE
+  ESPECES
+}
+
+enum ApprovalStatus {
+  EN_ATTENTE
+  APPROUVE
+  REJETE
+}
+
+model Company {
+  id           String     @id @default(cuid())
+  name         String
+  rccm         String?
+  nif          String?
+  idNat        String?
+  currency     String     @default("USD")
+  exchangeRate Float      @default(2800)
+  users        User[]
+  clients      Client[]
+  suppliers    Supplier[]
+  quotes       Quote[]
+  orders       Order[]
+  invoices     Invoice[]
+  createdAt    DateTime   @default(now())
+}
+
+model User {
+  id           String      @id @default(cuid())
+  email        String      @unique
+  passwordHash String
+  fullName     String
+  role         Role
+  companyId    String
+  company      Company     @relation(fields: [companyId], references: [id])
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+  tasks        Task[]
+  approvals    Approval[]
+  createdAt    DateTime    @default(now())
+}
+
+model Department {
+  id       String    @id @default(cuid())
+  name     String
+  budget   Float     @default(0)
+  users    User[]
+  projects Project[]
+}
+
+model Client {
+  id        String    @id @default(cuid())
+  name      String
+  email     String?
+  phone     String?
+  companyId String
+  company   Company   @relation(fields: [companyId], references: [id])
+  quotes    Quote[]
+  orders    Order[]
+  invoices  Invoice[]
+  claims    Claim[]
+}
+
+model Supplier {
+  id        String    @id @default(cuid())
+  name      String
+  email     String?
+  phone     String?
+  rccm      String?
+  nif       String?
+  companyId String
+  company   Company   @relation(fields: [companyId], references: [id])
+  orders    Order[]
+  invoices  Invoice[]
+}
+
+model Quote {
+  id            String      @id @default(cuid())
+  number        String      @unique
+  clientId      String
+  client        Client      @relation(fields: [clientId], references: [id])
+  companyId     String
+  company       Company     @relation(fields: [companyId], references: [id])
+  status        QuoteStatus @default(BROUILLON)
+  totalSale     Float       @default(0)
+  totalCost     Float       @default(0)
+  marginPercent Float       @default(0)
+  items         QuoteItem[]
+  approvals     Approval[]
+  createdAt     DateTime    @default(now())
+}
+
+model QuoteItem {
+  id          String @id @default(cuid())
+  quoteId     String
+  quote       Quote  @relation(fields: [quoteId], references: [id])
+  description String
+  quantity    Float  @default(1)
+  salePrice   Float
+  costPrice   Float
+}
+
+model Order {
+  id         String      @id @default(cuid())
+  number     String      @unique
+  type       String
+  status     OrderStatus @default(NOUVELLE)
+  amount     Float
+  clientId   String?
+  client     Client?     @relation(fields: [clientId], references: [id])
+  supplierId String?
+  supplier   Supplier?   @relation(fields: [supplierId], references: [id])
+  companyId  String
+  company    Company     @relation(fields: [companyId], references: [id])
+  createdAt  DateTime    @default(now())
+}
+
+model Invoice {
+  id         String        @id @default(cuid())
+  number     String        @unique
+  status     InvoiceStatus @default(BROUILLON)
+  amount     Float
+  vatRate    Float         @default(16)
+  fiscalQr   String?
+  clientId   String?
+  client     Client?       @relation(fields: [clientId], references: [id])
+  supplierId String?
+  supplier   Supplier?     @relation(fields: [supplierId], references: [id])
+  companyId  String
+  company    Company       @relation(fields: [companyId], references: [id])
+  payments   Payment[]
+  dueAt      DateTime?
+  createdAt  DateTime      @default(now())
+}
+
+model Payment {
+  id        String        @id @default(cuid())
+  invoiceId String
+  invoice   Invoice       @relation(fields: [invoiceId], references: [id])
+  amount    Float
+  currency  String        @default("USD")
+  method    PaymentMethod
+  reference String?
+  paidAt    DateTime      @default(now())
+}
+
+model Approval {
+  id            String         @id @default(cuid())
+  type          String
+  description   String
+  amount        Float?
+  status        ApprovalStatus @default(EN_ATTENTE)
+  requestedById String?
+  requestedBy   User?          @relation(fields: [requestedById], references: [id])
+  quoteId       String?
+  quote         Quote?         @relation(fields: [quoteId], references: [id])
+  createdAt     DateTime       @default(now())
+}
+
+model Project {
+  id           String      @id @default(cuid())
+  name         String
+  progress     Int         @default(0)
+  status       String      @default("EN_COURS")
+  departmentId String?
+  department   Department? @relation(fields: [departmentId], references: [id])
+}
+
+model Task {
+  id       String    @id @default(cuid())
+  title    String
+  priority String    @default("MOYENNE")
+  done     Boolean   @default(false)
+  dueAt    DateTime?
+  userId   String
+  user     User      @relation(fields: [userId], references: [id])
+}
+
+model Risk {
+  id     String @id @default(cuid())
+  title  String
+  impact String
+  status String
+}
+
+model Claim {
+  id       String @id @default(cuid())
+  number   String @unique
+  subject  String
+  status   String @default("EN_TRAITEMENT")
+  clientId String
+  client   Client @relation(fields: [clientId], references: [id])
+}
