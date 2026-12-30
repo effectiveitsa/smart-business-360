@@ -199,6 +199,9 @@ model Approval {
   description String
   amount Float?
   status ApprovalStatus @default(EN_ATTENTE)
+  companyId String?
+  decidedByName String?
+  decidedAt DateTime?
   requestedById String?
   requestedBy User? @relation(fields:[requestedById],references:[id])
   quoteId String?
