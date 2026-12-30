@@ -1,4 +1,4 @@
-import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";import bcrypt from "bcryptjs";
+import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";import bcrypt from "bcryptjs";import {audit} from "../../lib/audit";
 function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
 const sel={id:true,email:true,fullName:true,role:true,isActive:true,clientId:true,supplierId:true,createdAt:true};
 export default async function handler(req,res){
@@ -14,6 +14,7 @@ export default async function handler(req,res){
   const data={fullName:b.fullName,companyId:u.companyId,role:b.role,isActive:true};
   data.email=email;data.passwordHash=await bcrypt.hash(b.password,10);
   const user=await prisma.user.create({data,select:sel});
+  await audit(u,"USER_CREATED",user.email+" "+user.role);
   return res.json({user});
  }
  if(req.method==="PATCH"){
@@ -27,6 +28,7 @@ export default async function handler(req,res){
   if(typeof b.isActive==="boolean")data.isActive=b.isActive;
   if(b.password){if(b.password.length<8)return res.status(400).json({error:"Mot de passe 8 caractères minimum"});data.passwordHash=await bcrypt.hash(b.password,10);}
   const user=await prisma.user.update({where:{id:b.id},data,select:sel});
+  await audit(u,"USER_UPDATED",user.email+" actif="+user.isActive);
   return res.json({user});
  }
  return res.status(405).json({error:"Method not allowed"});

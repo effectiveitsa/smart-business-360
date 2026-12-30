@@ -245,3 +245,23 @@ model Claim {
   clientId String
   client Client @relation(fields:[clientId],references:[id])
 }
+
+model AuditLog {
+  id String @id @default(cuid())
+  companyId String?
+  userId String?
+  userName String?
+  action String
+  details String?
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id String @id @default(cuid())
+  companyId String?
+  userId String
+  title String
+  body String?
+  isRead Boolean @default(false)
+  createdAt DateTime @default(now())
+}

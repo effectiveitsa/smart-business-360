@@ -1,4 +1,4 @@
-import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";
+import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";import {audit,notifyUsers,notifyUser} from "../../lib/audit";
 function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
 const inc={requestedBy:{select:{id:true,fullName:true,role:true}}};
 export default async function handler(req,res){
@@ -9,6 +9,7 @@ export default async function handler(req,res){
   const b=req.body||{};if(!b.description)return res.status(400).json({error:"Description requise"});
   const data={type:b.type||"Autre",description:b.description,amount:+b.amount||0,companyId:u.companyId,requestedById:u.sub};
   const approval=await prisma.approval.create({data,include:inc});
+  await audit(u,"APPROVAL_CREATED",approval.type+" : "+approval.description+" $"+(approval.amount||0));await notifyUsers(u.companyId,["CEO","MANAGER"],"Nouvelle demande d'approbation",approval.description,u.sub);
   return res.json({approval});
  }
  if(req.method==="PATCH"){
@@ -20,6 +21,7 @@ export default async function handler(req,res){
   if(existing.status!=="EN_ATTENTE")return res.status(400).json({error:"Demande déjà décidée : "+existing.status});
   const me=await prisma.user.findUnique({where:{id:u.sub}});
   const approval=await prisma.approval.update({where:{id},data:{status:decision,decidedByName:me?me.fullName:u.email,decidedAt:new Date()},include:inc});
+  await audit(u,"APPROVAL_"+decision,approval.description);await notifyUser(u.companyId,existing.requestedById,"Demande "+decision,approval.description);
   return res.json({approval});
  }
  return res.status(405).json({error:"Method not allowed"});

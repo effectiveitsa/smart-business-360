@@ -1,4 +1,4 @@
-import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";
+import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";import {audit,notifyUsers} from "../../lib/audit";
 function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
 export default async function handler(req,res){
  const u=auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
@@ -11,6 +11,7 @@ export default async function handler(req,res){
   const status=marginPercent>=20?"APPROUVE":"EN_ATTENTE_APPROBATION";
   const count=await prisma.quote.count({where:{companyId:u.companyId}});
   const quote=await prisma.quote.create({data:{number:"DEV-"+new Date().getFullYear()+"-"+String(count+1).padStart(4,"0"),clientId:b.clientId,companyId:u.companyId,status,totalSale,totalCost,marginPercent,items:{create:{description:b.description,quantity:qty,salePrice:sale,costPrice:cost}}},include:{client:true,items:true}});
+  await audit(u,"QUOTE_CREATED",quote.number+" marge "+quote.marginPercent.toFixed(1)+"% "+quote.status);if(quote.status==="EN_ATTENTE_APPROBATION")await notifyUsers(u.companyId,["CEO","MANAGER"],"Devis en attente d'approbation",quote.number+" marge "+quote.marginPercent.toFixed(1)+"%",u.sub);
   return res.json({quote});
  }
  if(req.method==="PATCH"){
@@ -20,6 +21,7 @@ export default async function handler(req,res){
   if(!existing||existing.companyId!==u.companyId)return res.status(404).json({error:"Devis introuvable"});
   if(existing.marginPercent<0&&decision==="APPROUVE"&&u.role!=="CEO")return res.status(403).json({error:"Devis à perte : seul le CEO peut approuver"});
   const quote=await prisma.quote.update({where:{id},data:{status:decision==="APPROUVE"?"APPROUVE":"REJETE"},include:{client:true,items:true}});
+  await audit(u,"QUOTE_"+quote.status,quote.number+" marge "+quote.marginPercent.toFixed(1)+"%");
   return res.json({quote});
  }
  return res.status(405).json({error:"Method not allowed"});

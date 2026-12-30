@@ -1,4 +1,4 @@
-import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";
+import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";import {audit,notifyUsers} from "../../lib/audit";
 function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
 export default async function handler(req,res){
  const inc={client:true,payments:true};const u=auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
@@ -21,5 +21,6 @@ export default async function handler(req,res){
  const remainingUSD=Math.max(0,ttc-paidUSD-thisUSD);
  const status=remainingUSD<=0.01?"PAYEE":"A_PAYER";
  const updated=await prisma.invoice.update({where:{id:invoice.id},data:{status},include:inc});
+ await audit(u,"PAYMENT_RECEIVED",invoice.number+" "+amount+" "+currency+" "+method+" reste $"+remainingUSD.toFixed(2));await notifyUsers(u.companyId,["CEO","MANAGER"],"Paiement reçu",invoice.number+" "+amount+" "+currency+" "+method,u.sub);
  return res.json({invoice:updated,remainingUSD});
 }
