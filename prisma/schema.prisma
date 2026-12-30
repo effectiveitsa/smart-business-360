@@ -265,3 +265,16 @@ model Notification {
   isRead Boolean @default(false)
   createdAt DateTime @default(now())
 }
+
+model SignupRequest {
+  id String @id @default(cuid())
+  fullName String
+  companyName String
+  email String
+  phone String
+  plan String @default("Pro")
+  message String?
+  status String @default("EN_ATTENTE")
+  createdAt DateTime @default(now())
+  decidedAt DateTime?
+}

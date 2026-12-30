@@ -24,7 +24,8 @@ const faqs=[
 ["Mes données sont-elles en sécurité?","Connexion protégée, mots de passe chiffrés, journal d'audit de chaque action sensible, base de données cloud sauvegardée."],
 ["Puis-je commencer petit?","Oui. Commencez avec les devis et factures, ajoutez départements, approbations et portails quand votre équipe grandit."]];
 export default function Landing(){
- const [showTop,setShowTop]=useState(false);
+ const [showTop,setShowTop]=useState(false);const [sf,setSf]=useState({fullName:"",companyName:"",email:"",phone:"",plan:"Pro",message:""});const [smsg,setSmsg]=useState("");
+ async function submitSignup(e){e.preventDefault();setSmsg("Envoi…");const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sf)});const d=await r.json();if(r.ok){setSmsg("✅ Demande reçue! Nous vous contactons sur WhatsApp pour activer votre compte.");setSf({fullName:"",companyName:"",email:"",phone:"",plan:"Pro",message:""});}else setSmsg("⚠️ "+(d.error||"Erreur, réessayez."));}
  useEffect(()=>{const f=()=>setShowTop(window.scrollY>500);window.addEventListener('scroll',f);f();return ()=>window.removeEventListener('scroll',f);},[]);
  return <main style={{fontFamily:"Arial,sans-serif",color:NAVY,background:"#fff",margin:0}}>
  <Head><title>Smart Business 360 — Gérer · Grandir · Réussir</title><meta name="description" content="Plateforme de gestion d'entreprise pour la RDC: devis, commandes, factures TVA, Mobile Money, approbations, portails client et fournisseur."/><link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icon-512.png"/></Head>
@@ -36,7 +37,7 @@ export default function Landing(){
    <nav className="nav navlinks" style={{marginLeft:"auto",display:"flex",gap:26}}>
     <a href="#modules">Modules</a><a href="#tarifs">Tarifs</a><a href="#roles">Rôles</a><a href="#comment">Comment ça marche</a><a href="#faq">FAQ</a>
    </nav>
-   <a href="/app" className="btn" style={{background:GREEN,color:"#fff",padding:"11px 22px",marginLeft:18}}>Se connecter</a>
+   <a href="#inscription" className="btn" style={{background:"transparent",color:"#fff",border:"2px solid #fff",padding:"9px 20px",marginLeft:18}}>S'inscrire</a><a href="/app" className="btn" style={{background:GREEN,color:"#fff",padding:"11px 22px",marginLeft:10}}>Se connecter</a>
   </div>
  </header>
  <section className="hero" style={{background:`linear-gradient(100deg,rgba(10,35,66,.94) 30%,rgba(10,35,66,.55)),url(/hero.jpg) center/cover`,color:"#fff"}}>
@@ -46,7 +47,7 @@ export default function Landing(){
    <p style={{fontSize:19,lineHeight:1.55,maxWidth:620,opacity:.94}}>Devis, commandes, factures TVA, paiements Mobile Money, approbations, départements et portails client/fournisseur. Une seule plateforme, cinq rôles, zéro fichier perdu.</p>
    <div style={{display:"flex",gap:14,flexWrap:"wrap",marginTop:30}}>
     <a href="/app" className="btn" style={{background:GREEN,color:"#fff"}}>Accéder à mon espace →</a>
-    <a href="#modules" className="btn" style={{background:"transparent",color:"#fff",border:"2px solid #fff"}}>Découvrir les modules</a>
+    <a href="#inscription" className="btn" style={{background:"#fff",color:NAVY}}>S'inscrire</a><a href="#modules" className="btn" style={{background:"transparent",color:"#fff",border:"2px solid #fff"}}>Découvrir les modules</a>
    </div>
    <div style={{display:"flex",gap:34,flexWrap:"wrap",marginTop:52}}>
     {[["5","rôles connectés"],["9","modules intégrés"],["USD · CDF","double devise"],["16%","TVA RDC gérée"]].map(x=><div key={x[1]}><div style={{fontSize:30,fontWeight:"bold"}}>{x[0]}</div><div style={{opacity:.85,fontSize:14}}>{x[1]}</div></div>)}
@@ -76,7 +77,7 @@ export default function Landing(){
       <h3 style={{margin:"4px 0",fontSize:21}}>{p[0]}</h3>
       <div style={{fontSize:46,fontWeight:"bold",margin:"10px 0"}}>${p[1]}<span style={{fontSize:15,fontWeight:"normal",opacity:.75}}> / mois</span></div>
       <ul style={{listStyle:"none",padding:0,margin:"18px 0 26px",lineHeight:2,fontSize:15}}>{p[2].map(f=><li key={f}>✅ {f}</li>)}</ul>
-      <a href="https://wa.me/13433226339?text=Bonjour%2C%20je%20veux%20le%20plan%20Smart%20Business%20360" target="_blank" rel="noreferrer" className="btn" style={{background:GREEN,color:"#fff",display:"block",textAlign:"center"}}>Choisir {p[0]}</a>
+      <a href="#inscription" className="btn" style={{background:GREEN,color:"#fff",display:"block",textAlign:"center"}}>Choisir {p[0]}</a>
      </div>)}
    </div>
    <div style={{textAlign:"center",marginTop:56}}>
@@ -107,6 +108,23 @@ export default function Landing(){
     <p style={{opacity:.9,lineHeight:1.55,maxWidth:560,margin:"0 auto 26px"}}>Connectez-vous à votre espace Smart Business 360 et voyez votre entreprise en un coup d'œil.</p>
     <a href="/app" className="btn" style={{background:GREEN,color:"#fff"}}>Se connecter →</a>
    </div>
+  </div>
+ </section>
+
+ <section id="inscription" style={{background:BG,padding:"76px 0"}}>
+  <div className="wrap" style={{maxWidth:760}}>
+   <p style={{color:GREEN,fontWeight:"bold",letterSpacing:3,fontSize:13,textAlign:"center"}}>S'INSCRIRE</p>
+   <h2 style={{textAlign:"center",fontSize:36,margin:"8px 0 12px"}}>Créez votre espace Smart Business 360</h2>
+   <p style={{textAlign:"center",color:"#567",lineHeight:1.55,margin:"0 auto 34px"}}>Remplissez le formulaire, nous vérifions votre demande et nous vous contactons sur WhatsApp pour activer votre entreprise et votre compte CEO.</p>
+   <form onSubmit={submitSignup} style={{background:"#fff",borderRadius:18,padding:32,boxShadow:"0 8px 28px rgba(10,35,66,.1)",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16}}>
+    {[["Nom complet","fullName","text","Votre nom"],["Nom de l'entreprise","companyName","text","Ex: Kinshasa Trading SARL"],["Email","email","email","vous@entreprise.cd"],["Téléphone WhatsApp","phone","tel","+243 ..."]].map(f=>
+     <label key={f[1]} style={{fontSize:14,fontWeight:"bold"}}>{f[0]}<input required type={f[2]} placeholder={f[3]} value={sf[f[1]]} onChange={e=>setSf({...sf,[f[1]]:e.target.value})} style={{display:"block",width:"100%",padding:13,marginTop:7,borderRadius:10,border:"1px solid #D5DEE9",boxSizing:"border-box",fontSize:15}}/></label>)}
+    <label style={{fontSize:14,fontWeight:"bold"}}>Plan choisi<select value={sf.plan} onChange={e=>setSf({...sf,plan:e.target.value})} style={{display:"block",width:"100%",padding:13,marginTop:7,borderRadius:10,border:"1px solid #D5DEE9",boxSizing:"border-box",fontSize:15,background:"#fff"}}><option>Découverte</option><option>Pro</option><option>Entreprise</option></select></label>
+    <label style={{fontSize:14,fontWeight:"bold"}}>Message (optionnel)<input value={sf.message} onChange={e=>setSf({...sf,message:e.target.value})} placeholder="Votre activité, ville…" style={{display:"block",width:"100%",padding:13,marginTop:7,borderRadius:10,border:"1px solid #D5DEE9",boxSizing:"border-box",fontSize:15}}/></label>
+    <div style={{gridColumn:"1/-1"}}>{smsg&&<p style={{background:"#EEF7F0",border:"1px solid #BFE3CC",borderRadius:10,padding:"12px 16px",lineHeight:1.5}}>{smsg}</p>}
+    <button className="btn" style={{background:GREEN,color:"#fff",border:"none",cursor:"pointer",width:"100%"}}>Envoyer ma demande d'inscription</button>
+    <p style={{textAlign:"center",color:"#567",fontSize:14}}>Déjà un compte? <a href="/app" style={{color:BLUE,fontWeight:"bold"}}>Se connecter</a></p></div>
+   </form>
   </div>
  </section>
  <section id="faq" style={{padding:"76px 0"}}>
