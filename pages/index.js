@@ -24,7 +24,8 @@ const faqs=[
 ["Mes données sont-elles en sécurité?","Connexion protégée, mots de passe chiffrés, journal d'audit de chaque action sensible, base de données cloud sauvegardée."],
 ["Puis-je commencer petit?","Oui. Commencez avec les devis et factures, ajoutez départements, approbations et portails quand votre équipe grandit."]];
 export default function Landing(){
- const [showTop,setShowTop]=useState(false);const [sf,setSf]=useState({fullName:"",companyName:"",email:"",phone:"",plan:"Pro",message:""});const [smsg,setSmsg]=useState("");
+ const [showTop,setShowTop]=useState(false);const slides=[["/hero.jpg","Pilotez toute votre entreprise, à 360°."],["/hero-2.jpg","Commandes et livraisons suivies en temps réel."],["/hero-3.jpg","Vendez, facturez et encaissez sans friction."],["/hero-4.jpg","Vos finances claires, partout, à tout moment."]];const [slide,setSlide]=useState(0);
+ useEffect(()=>{const t=setInterval(()=>setSlide(s=>(s+1)%4),5000);return ()=>clearInterval(t);},[]);const [sf,setSf]=useState({fullName:"",companyName:"",email:"",phone:"",plan:"Pro",message:""});const [smsg,setSmsg]=useState("");
  async function submitSignup(e){e.preventDefault();setSmsg("Envoi…");const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sf)});const d=await r.json();if(r.ok){setSmsg("✅ Demande reçue! Nous vous contactons sur WhatsApp pour activer votre compte.");setSf({fullName:"",companyName:"",email:"",phone:"",plan:"Pro",message:""});}else setSmsg("⚠️ "+(d.error||"Erreur, réessayez."));}
  useEffect(()=>{const f=()=>setShowTop(window.scrollY>500);window.addEventListener('scroll',f);f();return ()=>window.removeEventListener('scroll',f);},[]);
  return <main style={{fontFamily:"Arial,sans-serif",color:NAVY,background:"#fff",margin:0}}>
@@ -40,10 +41,11 @@ export default function Landing(){
    <a href="#inscription" className="btn" style={{background:"transparent",color:"#fff",border:"2px solid #fff",padding:"9px 20px",marginLeft:18}}>S'inscrire</a><a href="/app" className="btn" style={{background:GREEN,color:"#fff",padding:"11px 22px",marginLeft:10}}>Se connecter</a>
   </div>
  </header>
- <section className="hero" style={{background:`linear-gradient(100deg,rgba(10,35,66,.94) 30%,rgba(10,35,66,.55)),url(/hero.jpg) center/cover`,color:"#fff"}}>
-  <div className="wrap" style={{padding:"96px 22px 104px"}}>
+ <section className="hero" style={{position:"relative",color:"#fff",overflow:"hidden"}}>
+  {slides.map((s,i)=><div key={s[0]} style={{position:"absolute",inset:0,background:`linear-gradient(100deg,rgba(10,35,66,.94) 30%,rgba(10,35,66,.5)),url(${s[0]}) center/cover`,opacity:slide===i?1:0,transition:"opacity 1.2s ease"}}/>)}
+  <div className="wrap" style={{padding:"96px 22px 104px",position:"relative",zIndex:2}}>
    <p style={{color:"#7ED491",fontWeight:"bold",letterSpacing:3,fontSize:13}}>PLATEFORME DE GESTION D'ENTREPRISE · RDC</p>
-   <h1 style={{fontSize:54,lineHeight:1.08,margin:"14px 0",maxWidth:680}}>Pilotez toute votre entreprise, à 360°.</h1>
+   <h1 style={{fontSize:54,lineHeight:1.08,margin:"14px 0",maxWidth:680,minHeight:118}}>{slides[slide][1]}</h1>
    <p style={{fontSize:19,lineHeight:1.55,maxWidth:620,opacity:.94}}>Devis, commandes, factures TVA, paiements Mobile Money, approbations, départements et portails client/fournisseur. Une seule plateforme, cinq rôles, zéro fichier perdu.</p>
    <div style={{display:"flex",gap:14,flexWrap:"wrap",marginTop:30}}>
     <a href="/app" className="btn" style={{background:GREEN,color:"#fff"}}>Accéder à mon espace →</a>
@@ -51,6 +53,11 @@ export default function Landing(){
    </div>
    <div style={{display:"flex",gap:34,flexWrap:"wrap",marginTop:52}}>
     {[["5","rôles connectés"],["9","modules intégrés"],["USD · CDF","double devise"],["16%","TVA RDC gérée"]].map(x=><div key={x[1]}><div style={{fontSize:30,fontWeight:"bold"}}>{x[0]}</div><div style={{opacity:.85,fontSize:14}}>{x[1]}</div></div>)}
+   </div>
+   <div style={{display:"flex",gap:10,alignItems:"center",marginTop:44}}>
+    <button onClick={()=>setSlide((slide+3)%4)} aria-label="Slide précédent" style={{width:42,height:42,borderRadius:"50%",background:"rgba(255,255,255,.18)",color:"#fff",border:"1px solid rgba(255,255,255,.5)",fontSize:19,cursor:"pointer"}}>‹</button>
+    {slides.map((s,i)=><button key={s[0]} onClick={()=>setSlide(i)} aria-label={"Slide "+(i+1)} style={{width:slide===i?34:12,height:12,borderRadius:8,border:"none",background:slide===i?"#2E9E5B":"rgba(255,255,255,.55)",cursor:"pointer",transition:"all .4s",padding:0}}/>)}
+    <button onClick={()=>setSlide((slide+1)%4)} aria-label="Slide suivant" style={{width:42,height:42,borderRadius:"50%",background:"rgba(255,255,255,.18)",color:"#fff",border:"1px solid rgba(255,255,255,.5)",fontSize:19,cursor:"pointer"}}>›</button>
    </div>
   </div>
  </section>
