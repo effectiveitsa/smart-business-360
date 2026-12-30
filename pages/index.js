@@ -1,3 +1,5 @@
+import Header from '../components/Header';
+import Footer from '../components/Footer';
 
 import Head from 'next/head';
 import {useState,useEffect} from 'react';
@@ -30,17 +32,8 @@ export default function Landing(){
  useEffect(()=>{const f=()=>setShowTop(window.scrollY>500);window.addEventListener('scroll',f);f();return ()=>window.removeEventListener('scroll',f);},[]);
  return <main style={{fontFamily:"Arial,sans-serif",color:NAVY,background:"#fff",margin:0}}>
  <Head><title>Smart Business 360 — Gérer · Grandir · Réussir</title><meta name="description" content="Plateforme de gestion d'entreprise pour la RDC: devis, commandes, factures TVA, Mobile Money, approbations, portails client et fournisseur."/><link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icon-512.png"/></Head>
- <style>{`html{scroll-behavior:smooth}body{margin:0}.wrap{max-width:1180px;margin:0 auto;padding:0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.nav a{color:#fff;text-decoration:none;font-weight:bold;font-size:15px}.btn{display:inline-block;padding:14px 28px;border-radius:11px;font-weight:bold;text-decoration:none;font-size:16px}details{background:#fff;border:1px solid #DCE6F2;border-radius:12px;padding:16px 20px;margin:10px 0}summary{font-weight:bold;cursor:pointer}@media(max-width:760px){.navlinks{display:none}.hero h1{font-size:34px!important}}`}</style>
- <header style={{background:NAVY,position:"sticky",top:0,zIndex:10,boxShadow:"0 2px 14px rgba(0,0,0,.25)"}}>
-  <div className="wrap" style={{display:"flex",alignItems:"center",gap:14,padding:"10px 22px"}}>
-   <img src="/logo-icon.png" alt="Smart Business 360" style={{height:46}}/>
-   <div style={{color:"#fff",lineHeight:1.1}}><b style={{fontSize:19}}>Smart Business <span style={{color:"#4FC3F7"}}>360</span></b><div style={{color:"#7ED491",fontSize:10,letterSpacing:2,fontWeight:"bold"}}>GÉRER · GRANDIR · RÉUSSIR</div></div>
-   <nav className="nav navlinks" style={{marginLeft:"auto",display:"flex",gap:26}}>
-    <a href="#modules">Modules</a><a href="#tarifs">Tarifs</a><a href="#roles">Rôles</a><a href="#comment">Comment ça marche</a><a href="#faq">FAQ</a><a href="/about">&Agrave; propos</a>
-   </nav>
-   <a href="#inscription" className="btn" style={{background:"transparent",color:"#fff",border:"2px solid #fff",padding:"9px 20px",marginLeft:18}}>S'inscrire</a><a href="/app" className="btn" style={{background:GREEN,color:"#fff",padding:"11px 22px",marginLeft:10}}>Se connecter</a>
-  </div>
- </header>
+ <style>{`.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}details{background:#fff;border:1px solid #DCE6F2;border-radius:12px;padding:16px 20px;margin:10px 0}summary{font-weight:bold;cursor:pointer}@media(max-width:760px){.hero h1{font-size:34px!important}}`}</style>
+<Header/>
  <section className="hero" style={{position:"relative",color:"#fff",overflow:"hidden"}}>
   {slides.map((s,i)=><div key={s[0]} style={{position:"absolute",inset:0,background:`linear-gradient(100deg,rgba(10,35,66,.94) 30%,rgba(10,35,66,.5)),url(${s[0]}) center/cover`,opacity:slide===i?1:0,transition:"opacity 1.2s ease"}}/>)}
   <div className="wrap" style={{padding:"96px 22px 104px",position:"relative",zIndex:2}}>
@@ -140,14 +133,7 @@ export default function Landing(){
    {faqs.map(f=><details key={f[0]}><summary>{f[0]}</summary><p style={{color:"#567",lineHeight:1.6}}>{f[1]}</p></details>)}
   </div>
  </section>
- <footer style={{background:NAVY,color:"#fff",padding:"44px 0 30px"}}>
-  <div className="wrap" style={{display:"flex",gap:30,flexWrap:"wrap",alignItems:"center"}}>
-   <img src="/logo-icon.png" alt="" style={{height:52}}/>
-   <div><b>Smart Business 360</b><div style={{color:"#7ED491",fontSize:11,letterSpacing:2,fontWeight:"bold"}}>GÉRER · GRANDIR · RÉUSSIR</div></div>
-   <nav className="nav" style={{marginLeft:"auto",display:"flex",gap:24}}><a href="#modules">Modules</a><a href="#roles">Rôles</a><a href="#faq">FAQ</a><a href="/about">&Agrave; propos</a><a href="/app">Connexion</a></nav>
-  </div>
-  <div className="wrap" style={{borderTop:"1px solid rgba(255,255,255,.2)",marginTop:28,paddingTop:18,fontSize:13,opacity:.85}}>© 2026 Smart Business 360 · Powered by <a href="https://effectiveit.co.za" target="_blank" rel="noreferrer" style={{color:"#F2A93B",fontWeight:"bold",textDecoration:"none"}}>Effective IT</a></div>
- </footer>
+ <Footer/>
  <a href="https://wa.me/13433226339?text=Bonjour%20Smart%20Business%20360%2C%20je%20veux%20une%20d%C3%A9mo" target="_blank" rel="noreferrer" aria-label="WhatsApp" title="Discuter sur WhatsApp" style={{position:"fixed",left:22,bottom:22,width:56,height:56,borderRadius:"50%",background:"#25D366",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 6px 20px rgba(0,0,0,.3)",zIndex:50}}><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 1 1 8.38 4.63m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg></a>
  {showTop&&<button onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label="Retour en haut" title="Retour en haut" style={{position:"fixed",right:22,bottom:22,width:52,height:52,borderRadius:"50%",background:GREEN,color:"#fff",border:"none",fontSize:24,fontWeight:"bold",cursor:"pointer",boxShadow:"0 6px 20px rgba(0,0,0,.3)",zIndex:50}}>↑</button>}
  </main>;
