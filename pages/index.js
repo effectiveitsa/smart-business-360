@@ -1,5 +1,6 @@
 
 import Head from 'next/head';
+import {useState,useEffect} from 'react';
 const NAVY="#0A2342",BLUE="#1565D8",GREEN="#2E9E5B",BG="#F4F7FB";
 const modules=[
 ["🧾","Devis intelligents","Créez un devis, la marge est calculée automatiquement. Marge saine approuvée, marge faible envoyée en validation CEO."],
@@ -23,6 +24,8 @@ const faqs=[
 ["Mes données sont-elles en sécurité?","Connexion protégée, mots de passe chiffrés, journal d'audit de chaque action sensible, base de données cloud sauvegardée."],
 ["Puis-je commencer petit?","Oui. Commencez avec les devis et factures, ajoutez départements, approbations et portails quand votre équipe grandit."]];
 export default function Landing(){
+ const [showTop,setShowTop]=useState(false);
+ useEffect(()=>{const f=()=>setShowTop(window.scrollY>500);window.addEventListener('scroll',f);f();return ()=>window.removeEventListener('scroll',f);},[]);
  return <main style={{fontFamily:"Arial,sans-serif",color:NAVY,background:"#fff",margin:0}}>
  <Head><title>Smart Business 360 — Gérer · Grandir · Réussir</title><meta name="description" content="Plateforme de gestion d'entreprise pour la RDC: devis, commandes, factures TVA, Mobile Money, approbations, portails client et fournisseur."/><link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icon-512.png"/></Head>
  <style>{`html{scroll-behavior:smooth}body{margin:0}.wrap{max-width:1180px;margin:0 auto;padding:0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.nav a{color:#fff;text-decoration:none;font-weight:bold;font-size:15px}.btn{display:inline-block;padding:14px 28px;border-radius:11px;font-weight:bold;text-decoration:none;font-size:16px}details{background:#fff;border:1px solid #DCE6F2;border-radius:12px;padding:16px 20px;margin:10px 0}summary{font-weight:bold;cursor:pointer}@media(max-width:760px){.navlinks{display:none}.hero h1{font-size:34px!important}}`}</style>
@@ -31,7 +34,7 @@ export default function Landing(){
    <img src="/logo-icon.png" alt="Smart Business 360" style={{height:46}}/>
    <div style={{color:"#fff",lineHeight:1.1}}><b style={{fontSize:19}}>Smart Business <span style={{color:"#4FC3F7"}}>360</span></b><div style={{color:"#7ED491",fontSize:10,letterSpacing:2,fontWeight:"bold"}}>GÉRER · GRANDIR · RÉUSSIR</div></div>
    <nav className="nav navlinks" style={{marginLeft:"auto",display:"flex",gap:26}}>
-    <a href="#modules">Modules</a><a href="#roles">Rôles</a><a href="#comment">Comment ça marche</a><a href="#faq">FAQ</a>
+    <a href="#modules">Modules</a><a href="#tarifs">Tarifs</a><a href="#roles">Rôles</a><a href="#comment">Comment ça marche</a><a href="#faq">FAQ</a>
    </nav>
    <a href="/app" className="btn" style={{background:GREEN,color:"#fff",padding:"11px 22px",marginLeft:18}}>Se connecter</a>
   </div>
@@ -56,6 +59,34 @@ export default function Landing(){
    <h2 style={{textAlign:"center",fontSize:36,margin:"8px 0 12px"}}>Les modules qui font tourner votre business</h2>
    <p style={{textAlign:"center",color:"#567",maxWidth:640,margin:"0 auto 42px",lineHeight:1.55}}>Un devis approuvé devient une commande, puis une facture, puis un paiement. Chaque étape notifie les bonnes personnes et laisse une trace.</p>
    <div className="grid">{modules.map(m=><div key={m[1]} style={{background:"#fff",borderRadius:16,padding:26,boxShadow:"0 4px 18px rgba(10,35,66,.07)",borderTop:`4px solid ${GREEN}`}}><div style={{fontSize:36}}>{m[0]}</div><h3 style={{margin:"12px 0 8px",fontSize:19}}>{m[1]}</h3><p style={{color:"#567",lineHeight:1.55,margin:0,fontSize:15}}>{m[2]}</p></div>)}</div>
+  </div>
+ </section>
+
+ <section id="tarifs" style={{background:"#fff",padding:"76px 0"}}>
+  <div className="wrap">
+   <p style={{color:GREEN,fontWeight:"bold",letterSpacing:3,fontSize:13,textAlign:"center"}}>TARIFS DE LANCEMENT</p>
+   <h2 style={{textAlign:"center",fontSize:36,margin:"8px 0 12px"}}>Un prix simple, en dollars</h2>
+   <p style={{textAlign:"center",color:"#567",margin:"0 auto 42px"}}>Par entreprise, par mois. Sans engagement.</p>
+   <div className="grid">
+    {[["Découverte","19",["1 entreprise","3 utilisateurs","Devis, commandes, factures","Paiements Mobile Money","Support WhatsApp"],false],
+      ["Pro","49",["1 entreprise","15 utilisateurs","Tous les modules","Approbations et départements","Portails Client et Fournisseur","Rapports et export CSV"],true],
+      ["Entreprise","99",["Utilisateurs illimités","Tous les modules","Audit et notifications avancés","Accompagnement prioritaire","Formation de votre équipe"],false]].map(p=>
+     <div key={p[0]} style={{background:p[3]?NAVY:"#fff",color:p[3]?"#fff":NAVY,borderRadius:18,padding:32,boxShadow:"0 8px 28px rgba(10,35,66,.14)",border:p[3]?"none":"1px solid #DCE6F2",position:"relative"}}>
+      {p[3]&&<span style={{position:"absolute",top:-14,left:"50%",transform:"translateX(-50%)",background:GREEN,color:"#fff",padding:"5px 16px",borderRadius:20,fontSize:12,fontWeight:"bold",letterSpacing:1}}>POPULAIRE</span>}
+      <h3 style={{margin:"4px 0",fontSize:21}}>{p[0]}</h3>
+      <div style={{fontSize:46,fontWeight:"bold",margin:"10px 0"}}>${p[1]}<span style={{fontSize:15,fontWeight:"normal",opacity:.75}}> / mois</span></div>
+      <ul style={{listStyle:"none",padding:0,margin:"18px 0 26px",lineHeight:2,fontSize:15}}>{p[2].map(f=><li key={f}>✅ {f}</li>)}</ul>
+      <a href="https://wa.me/13433226339?text=Bonjour%2C%20je%20veux%20le%20plan%20Smart%20Business%20360" target="_blank" rel="noreferrer" className="btn" style={{background:GREEN,color:"#fff",display:"block",textAlign:"center"}}>Choisir {p[0]}</a>
+     </div>)}
+   </div>
+   <div style={{textAlign:"center",marginTop:56}}>
+    <h3 style={{fontSize:24,margin:"0 0 8px"}}>📱 Application mobile bientôt disponible</h3>
+    <p style={{color:"#567",margin:"0 0 22px"}}>Smart Business 360 arrive sur Android et iPhone.</p>
+    <div style={{display:"flex",gap:16,justifyContent:"center",flexWrap:"wrap"}}>
+     <span style={{background:"#000",color:"#fff",borderRadius:12,padding:"10px 22px",display:"inline-flex",gap:12,alignItems:"center",textAlign:"left"}}><span style={{fontSize:30}}>▶</span><span><small style={{display:"block",opacity:.8}}>BIENTÔT SUR</small><b style={{fontSize:19}}>Google Play</b></span></span>
+     <span style={{background:"#000",color:"#fff",borderRadius:12,padding:"10px 22px",display:"inline-flex",gap:12,alignItems:"center",textAlign:"left"}}><span style={{fontSize:30}}></span><span><small style={{display:"block",opacity:.8}}>BIENTÔT SUR</small><b style={{fontSize:19}}>App Store</b></span></span>
+    </div>
+   </div>
   </div>
  </section>
  <section id="roles" style={{padding:"76px 0"}}>
@@ -92,5 +123,7 @@ export default function Landing(){
   </div>
   <div className="wrap" style={{borderTop:"1px solid rgba(255,255,255,.2)",marginTop:28,paddingTop:18,fontSize:13,opacity:.85}}>© 2026 Smart Business 360 · Powered by <a href="https://effectiveit.co.za" target="_blank" rel="noreferrer" style={{color:"#F2A93B",fontWeight:"bold",textDecoration:"none"}}>Effective IT</a></div>
  </footer>
+ <a href="https://wa.me/13433226339?text=Bonjour%20Smart%20Business%20360%2C%20je%20veux%20une%20d%C3%A9mo" target="_blank" rel="noreferrer" aria-label="WhatsApp" title="Discuter sur WhatsApp" style={{position:"fixed",left:22,bottom:22,width:56,height:56,borderRadius:"50%",background:"#25D366",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 6px 20px rgba(0,0,0,.3)",zIndex:50}}><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.83 9.83 0 1 1 8.38 4.63m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.48-8.41"/></svg></a>
+ {showTop&&<button onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label="Retour en haut" title="Retour en haut" style={{position:"fixed",right:22,bottom:22,width:52,height:52,borderRadius:"50%",background:GREEN,color:"#fff",border:"none",fontSize:24,fontWeight:"bold",cursor:"pointer",boxShadow:"0 6px 20px rgba(0,0,0,.3)",zIndex:50}}>↑</button>}
  </main>;
 }
