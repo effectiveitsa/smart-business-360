@@ -36,7 +36,7 @@ export default function Landing(){
    <img src="/logo-icon.png" alt="Smart Business 360" style={{height:46}}/>
    <div style={{color:"#fff",lineHeight:1.1}}><b style={{fontSize:19}}>Smart Business <span style={{color:"#4FC3F7"}}>360</span></b><div style={{color:"#7ED491",fontSize:10,letterSpacing:2,fontWeight:"bold"}}>GÉRER · GRANDIR · RÉUSSIR</div></div>
    <nav className="nav navlinks" style={{marginLeft:"auto",display:"flex",gap:26}}>
-    <a href="#modules">Modules</a><a href="#tarifs">Tarifs</a><a href="#roles">Rôles</a><a href="#comment">Comment ça marche</a><a href="#faq">FAQ</a>
+    <a href="#modules">Modules</a><a href="#tarifs">Tarifs</a><a href="#roles">Rôles</a><a href="#comment">Comment ça marche</a><a href="#faq">FAQ</a><a href="/about">&Agrave; propos</a>
    </nav>
    <a href="#inscription" className="btn" style={{background:"transparent",color:"#fff",border:"2px solid #fff",padding:"9px 20px",marginLeft:18}}>S'inscrire</a><a href="/app" className="btn" style={{background:GREEN,color:"#fff",padding:"11px 22px",marginLeft:10}}>Se connecter</a>
   </div>
@@ -144,7 +144,7 @@ export default function Landing(){
   <div className="wrap" style={{display:"flex",gap:30,flexWrap:"wrap",alignItems:"center"}}>
    <img src="/logo-icon.png" alt="" style={{height:52}}/>
    <div><b>Smart Business 360</b><div style={{color:"#7ED491",fontSize:11,letterSpacing:2,fontWeight:"bold"}}>GÉRER · GRANDIR · RÉUSSIR</div></div>
-   <nav className="nav" style={{marginLeft:"auto",display:"flex",gap:24}}><a href="#modules">Modules</a><a href="#roles">Rôles</a><a href="#faq">FAQ</a><a href="/app">Connexion</a></nav>
+   <nav className="nav" style={{marginLeft:"auto",display:"flex",gap:24}}><a href="#modules">Modules</a><a href="#roles">Rôles</a><a href="#faq">FAQ</a><a href="/about">&Agrave; propos</a><a href="/app">Connexion</a></nav>
   </div>
   <div className="wrap" style={{borderTop:"1px solid rgba(255,255,255,.2)",marginTop:28,paddingTop:18,fontSize:13,opacity:.85}}>© 2026 Smart Business 360 · Powered by <a href="https://effectiveit.co.za" target="_blank" rel="noreferrer" style={{color:"#F2A93B",fontWeight:"bold",textDecoration:"none"}}>Effective IT</a></div>
  </footer>
