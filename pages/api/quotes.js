@@ -1,0 +1,26 @@
+import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";
+function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
+export default async function handler(req,res){
+ const u=auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
+ if(req.method==="GET"){const quotes=await prisma.quote.findMany({where:{companyId:u.companyId},include:{client:true,items:true},orderBy:{createdAt:"desc"}});return res.json({quotes});}
+ if(req.method==="POST"){
+  if(!["CEO","MANAGER","EMPLOYE"].includes(u.role))return res.status(403).json({error:"Réservé à l'équipe interne"});
+  const b=req.body||{};const qty=+b.quantity||1,sale=+b.salePrice||0,cost=+b.costPrice||0;
+  if(!b.clientId||!b.description||sale<=0)return res.status(400).json({error:"Client, description et prix de vente requis"});
+  const totalSale=qty*sale,totalCost=qty*cost,marginPercent=totalSale>0?(totalSale-totalCost)/totalSale*100:0;
+  const status=marginPercent>=20?"APPROUVE":"EN_ATTENTE_APPROBATION";
+  const count=await prisma.quote.count({where:{companyId:u.companyId}});
+  const quote=await prisma.quote.create({data:{number:"DEV-"+new Date().getFullYear()+"-"+String(count+1).padStart(4,"0"),clientId:b.clientId,companyId:u.companyId,status,totalSale,totalCost,marginPercent,items:{create:{description:b.description,quantity:qty,salePrice:sale,costPrice:cost}}},include:{client:true,items:true}});
+  return res.json({quote});
+ }
+ if(req.method==="PATCH"){
+  if(!["CEO","MANAGER"].includes(u.role))return res.status(403).json({error:"Approbation réservée CEO / Manager"});
+  const {id,decision}=req.body||{};
+  const existing=await prisma.quote.findUnique({where:{id}});
+  if(!existing||existing.companyId!==u.companyId)return res.status(404).json({error:"Devis introuvable"});
+  if(existing.marginPercent<0&&decision==="APPROUVE"&&u.role!=="CEO")return res.status(403).json({error:"Devis à perte : seul le CEO peut approuver"});
+  const quote=await prisma.quote.update({where:{id},data:{status:decision==="APPROUVE"?"APPROUVE":"REJETE"},include:{client:true,items:true}});
+  return res.json({quote});
+ }
+ return res.status(405).json({error:"Method not allowed"});
+}
