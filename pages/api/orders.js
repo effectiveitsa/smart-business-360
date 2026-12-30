@@ -1,0 +1,27 @@
+import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";
+function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
+export default async function handler(req,res){
+ const inc={client:true,supplier:true};const u=auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
+ if(req.method==="GET"){const orders=await prisma.order.findMany({where:{companyId:u.companyId},include:inc,orderBy:{createdAt:"desc"}});return res.json({orders});}
+ if(req.method==="POST"){
+  if(!["CEO","MANAGER","EMPLOYE"].includes(u.role))return res.status(403).json({error:"Réservé à l'équipe interne"});
+  const b=req.body||{};const type=b.type==="PO"?"PO":"SO";const amount=+b.amount||0;
+  if(amount<=0)return res.status(400).json({error:"Montant requis"});
+  if(type==="SO"&&!b.clientId)return res.status(400).json({error:"Client requis pour SO"});
+  if(type==="PO"&&!b.supplierId)return res.status(400).json({error:"Fournisseur requis pour PO"});
+  const count=await prisma.order.count({where:{companyId:u.companyId,type}});
+  const order=await prisma.order.create({data:{number:type+"-"+new Date().getFullYear()+"-"+String(count+1).padStart(4,"0"),type,amount,companyId:u.companyId,clientId:type==="SO"?b.clientId:null,supplierId:type==="PO"?b.supplierId:null},include:inc});
+  return res.json({order});
+ }
+ if(req.method==="PATCH"){
+  if(!["CEO","MANAGER","EMPLOYE"].includes(u.role))return res.status(403).json({error:"Réservé à l'équipe interne"});
+  const flow=["NOUVELLE","EN_PREPARATION","EN_COURS","LIVREE","CLOTUREE"];
+  const {id,status}=req.body||{};
+  const existing=await prisma.order.findUnique({where:{id}});
+  if(!existing||existing.companyId!==u.companyId)return res.status(404).json({error:"Commande introuvable"});
+  if(flow.indexOf(status)!==flow.indexOf(existing.status)+1)return res.status(400).json({error:"Statut invalide : suivre NOUVELLE → EN_PREPARATION → EN_COURS → LIVREE → CLOTUREE"});
+  const order=await prisma.order.update({where:{id},data:{status},include:inc});
+  return res.json({order});
+ }
+ return res.status(405).json({error:"Method not allowed"});
+}
