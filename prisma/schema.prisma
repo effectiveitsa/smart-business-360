@@ -137,6 +137,7 @@ model Quote {
   totalCost Float @default(0)
   marginPercent Float @default(0)
   items QuoteItem[]
+  order Order?
   approvals Approval[]
   createdAt DateTime @default(now())
 }
@@ -161,6 +162,8 @@ model Order {
   client Client? @relation(fields:[clientId],references:[id])
   supplierId String?
   supplier Supplier? @relation(fields:[supplierId],references:[id])
+  quoteId String? @unique
+  quote Quote? @relation(fields:[quoteId],references:[id])
   companyId String
   company Company @relation(fields:[companyId],references:[id])
   createdAt DateTime @default(now())
