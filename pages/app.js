@@ -3,7 +3,7 @@ import Head from 'next/head';
 import {useState,useEffect} from "react";
 const NAVY="#0A2342",BLUE="#1565D8",BG="#F4F7FB",GREEN="#2E9E5B",RED="#E05252",AMBER="#F2A93B";
 const S={
-CEO:{pill:"CEO — Tableau de bord global",crumb:"Accueil  >  Tableau de bord CEO",menu:["Accueil","Stratégie & Objectifs","Performance (KPI)","Finances","Opérations","Clients & Fournisseurs","Devis","Commandes","Factures","Projets","Risques","Décisions","Rapports","Utilisateurs","Demandes d'inscription","Départements","Audit","Paramètres","Notifications","Mon profil"],
+CEO:{pill:"CEO — Tableau de bord global",crumb:"Accueil  >  Tableau de bord CEO",menu:["Accueil","Clients & Fournisseurs","Devis","Commandes","Factures","Rapports","Utilisateurs","Demandes d'inscription","D\u00e9partements","Audit","Param\u00e8tres","Notifications","Mon profil"],
 kpis:[["💰","Chiffre d'affaires","$2,45 M","+12% vs N-1"],["📈","Profitabilité","18,4%","Marge nette"],["💸","Coûts","$1,92 M","-4% vs budget"],["🏦","Trésorerie","$850 k","Solde actuel"]],
 panels:[["Performance globale (YTD)","LINE"],["Objectifs stratégiques","DONUT78"],["Principaux risques","RISKS"],["Décisions en attente (6)","DECISIONS"]]},
 Manager:{pill:"Manager — Mon département",crumb:"Accueil  >  Tableau de bord Manager",menu:["Accueil","Mon département","Équipe","Clients & Fournisseurs","Devis","Commandes","Factures","Objectifs & KPI","Projets","Budget","Approbations","Alertes","Rapports","Notifications","Mon profil"],
