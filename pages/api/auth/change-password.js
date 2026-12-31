@@ -1,7 +1,8 @@
+import {auth} from "../../../lib/auth";
 import {prisma} from "../../../lib/prisma";import jwt from "jsonwebtoken";import bcrypt from "bcryptjs";
 export default async function handler(req,res){
  if(req.method!=="POST")return res.status(405).json({error:"Method not allowed"});
- let u;try{u=jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return res.status(401).json({error:"Non autorisé"});}
+ const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorise"});
  const {oldPassword,newPassword}=req.body||{};
  if(!newPassword||newPassword.length<8)return res.status(400).json({error:"Nouveau mot de passe 8 caractères minimum"});
  const user=await prisma.user.findUnique({where:{id:u.sub}});

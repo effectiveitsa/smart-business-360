@@ -1,8 +1,8 @@
 import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";import bcrypt from "bcryptjs";import {audit} from "../../lib/audit";
-function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
+import {auth} from "../../lib/auth";
 const sel={id:true,email:true,fullName:true,role:true,isActive:true,clientId:true,supplierId:true,createdAt:true};
 export default async function handler(req,res){
- const u=auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
+ const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
  if(u.role!=="CEO")return res.status(403).json({error:"Réservé au CEO"});
  if(req.method==="GET"){const users=await prisma.user.findMany({where:{companyId:u.companyId},select:sel,orderBy:{createdAt:"asc"}});return res.json({users});}
  if(req.method==="POST"){

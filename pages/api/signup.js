@@ -1,6 +1,6 @@
 
 import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";import bcrypt from "bcryptjs";import {audit,notifyUsers} from "../../lib/audit";
-function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
+import {auth} from "../../lib/auth";
 export default async function handler(req,res){
  if(req.method==="POST"){
   const b=req.body||{};const email=String(b.email||"").toLowerCase().trim();
@@ -15,7 +15,7 @@ export default async function handler(req,res){
   if(first)await notifyUsers(first.id,["CEO"],"Nouvelle demande d'inscription",r.companyName+" · "+r.plan+" · "+r.email);
   return res.json({ok:true});
  }
- const u=auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
+ const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
  if(u.role!=="CEO")return res.status(403).json({error:"Réservé au CEO"});
  const firstCo=await prisma.company.findFirst({orderBy:{createdAt:"asc"}});if(!firstCo||u.companyId!==firstCo.id)return res.status(403).json({error:"Reserve a l administrateur de la plateforme"});
  if(req.method==="GET"){const requests=await prisma.signupRequest.findMany({orderBy:{createdAt:"desc"}});return res.json({requests});}

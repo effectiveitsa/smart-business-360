@@ -1,8 +1,8 @@
 import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";
-function auth(req){try{return jwt.verify((req.headers.authorization||"").replace("Bearer ",""),process.env.JWT_SECRET||"dev-secret-change-me");}catch{return null;}}
+import {auth} from "../../lib/auth";
 const r2=n=>Math.round(n*100)/100;
 export default async function handler(req,res){
- const u=auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
+ const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
  if(!["CLIENT","FOURNISSEUR"].includes(u.role))return res.status(403).json({error:"Portail réservé Client/Fournisseur"});
  const me=await prisma.user.findUnique({where:{id:u.sub}});
  const company=await prisma.company.findUnique({where:{id:u.companyId}});
