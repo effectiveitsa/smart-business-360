@@ -7,6 +7,7 @@ export default async function handler(req,res){
   if(!["CEO","MANAGER","EMPLOYE"].includes(u.role))return res.status(403).json({error:"Réservé à l'équipe interne"});
   const b=req.body||{};const qty=+b.quantity||1,sale=+b.salePrice||0,cost=+b.costPrice||0;
   if(!b.clientId||!b.description||sale<=0)return res.status(400).json({error:"Client, description et prix de vente requis"});
+  const client=await prisma.client.findUnique({where:{id:b.clientId}});if(!client||client.companyId!==u.companyId)return res.status(404).json({error:"Client introuvable"});
   const totalSale=qty*sale,totalCost=qty*cost,marginPercent=totalSale>0?(totalSale-totalCost)/totalSale*100:0;
   const status=marginPercent>=20?"APPROUVE":"EN_ATTENTE_APPROBATION";
   const count=await prisma.quote.count({where:{companyId:u.companyId}});

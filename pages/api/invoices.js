@@ -9,6 +9,7 @@ export default async function handler(req,res){
   if(!b.clientId||amount<=0)return res.status(400).json({error:"Client et montant HT requis"});
   const company=await prisma.company.findUnique({where:{id:u.companyId}});
   const client=await prisma.client.findUnique({where:{id:b.clientId}});
+  if(!client||client.companyId!==u.companyId)return res.status(404).json({error:"Client introuvable"});
   const count=await prisma.invoice.count({where:{companyId:u.companyId}});
   const number="FAC-"+new Date().getFullYear()+"-"+String(count+1).padStart(4,"0");
   const ttc=(amount*(1+vatRate/100)).toFixed(2);

@@ -9,6 +9,7 @@ export default async function handler(req,res){
   if(amount<=0)return res.status(400).json({error:"Montant requis"});
   if(type==="SO"&&!b.clientId)return res.status(400).json({error:"Client requis pour SO"});
   if(type==="PO"&&!b.supplierId)return res.status(400).json({error:"Fournisseur requis pour PO"});
+  if(type==="SO"){const c=await prisma.client.findUnique({where:{id:b.clientId}});if(!c||c.companyId!==u.companyId)return res.status(404).json({error:"Client introuvable"});}else{const s2=await prisma.supplier.findUnique({where:{id:b.supplierId}});if(!s2||s2.companyId!==u.companyId)return res.status(404).json({error:"Fournisseur introuvable"});}
   const count=await prisma.order.count({where:{companyId:u.companyId,type}});
   const order=await prisma.order.create({data:{number:type+"-"+new Date().getFullYear()+"-"+String(count+1).padStart(4,"0"),type,amount,companyId:u.companyId,clientId:type==="SO"?b.clientId:null,supplierId:type==="PO"?b.supplierId:null},include:inc});
   return res.json({order});
