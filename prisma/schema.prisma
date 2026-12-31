@@ -127,7 +127,7 @@ model Supplier {
 
 model Quote {
   id String @id @default(cuid())
-  number String @unique
+  number String
   clientId String
   client Client @relation(fields:[clientId],references:[id])
   companyId String
@@ -140,6 +140,7 @@ model Quote {
   order Order?
   approvals Approval[]
   createdAt DateTime @default(now())
+  @@unique([companyId,number])
 }
 
 model QuoteItem {
@@ -154,7 +155,7 @@ model QuoteItem {
 
 model Order {
   id String @id @default(cuid())
-  number String @unique
+  number String
   type String
   status OrderStatus @default(NOUVELLE)
   amount Float
@@ -167,11 +168,12 @@ model Order {
   companyId String
   company Company @relation(fields:[companyId],references:[id])
   createdAt DateTime @default(now())
+  @@unique([companyId,number])
 }
 
 model Invoice {
   id String @id @default(cuid())
-  number String @unique
+  number String
   status InvoiceStatus @default(BROUILLON)
   amount Float
   vatRate Float @default(16)
@@ -185,6 +187,7 @@ model Invoice {
   payments Payment[]
   dueAt DateTime?
   createdAt DateTime @default(now())
+  @@unique([companyId,number])
 }
 
 model Payment {
