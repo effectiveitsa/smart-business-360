@@ -17,6 +17,7 @@ export default async function handler(req,res){
  }
  const u=auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
  if(u.role!=="CEO")return res.status(403).json({error:"Réservé au CEO"});
+ const firstCo=await prisma.company.findFirst({orderBy:{createdAt:"asc"}});if(!firstCo||u.companyId!==firstCo.id)return res.status(403).json({error:"Reserve a l administrateur de la plateforme"});
  if(req.method==="GET"){const requests=await prisma.signupRequest.findMany({orderBy:{createdAt:"desc"}});return res.json({requests});}
  if(req.method==="PATCH"){
   const b=req.body||{};const r=await prisma.signupRequest.findUnique({where:{id:b.id}});
