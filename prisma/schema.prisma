@@ -165,6 +165,7 @@ model Order {
   supplier Supplier? @relation(fields:[supplierId],references:[id])
   quoteId String? @unique
   quote Quote? @relation(fields:[quoteId],references:[id])
+  invoice Invoice?
   companyId String
   company Company @relation(fields:[companyId],references:[id])
   createdAt DateTime @default(now())
@@ -184,6 +185,8 @@ model Invoice {
   supplier Supplier? @relation(fields:[supplierId],references:[id])
   companyId String
   company Company @relation(fields:[companyId],references:[id])
+  orderId String? @unique
+  order Order? @relation(fields:[orderId],references:[id])
   payments Payment[]
   dueAt DateTime?
   createdAt DateTime @default(now())
