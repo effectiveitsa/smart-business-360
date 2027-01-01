@@ -69,6 +69,7 @@ model Company {
   quotes Quote[]
   orders Order[]
   invoices Invoice[]
+  products Product[]
   createdAt DateTime @default(now())
 }
 
@@ -286,4 +287,18 @@ model SignupRequest {
   status String @default("EN_ATTENTE")
   createdAt DateTime @default(now())
   decidedAt DateTime?
+}
+
+model Product {
+  id String @id @default(cuid())
+  companyId String
+  company Company @relation(fields:[companyId],references:[id])
+  name String
+  description String?
+  unit String @default("unite")
+  salePrice Float
+  costPrice Float @default(0)
+  stock Float @default(0)
+  isActive Boolean @default(true)
+  createdAt DateTime @default(now())
 }
