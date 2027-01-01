@@ -4,6 +4,18 @@ const r2=n=>Math.round(n*100)/100;
 export default async function handler(req,res){
  const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
  if(!["CLIENT","FOURNISSEUR"].includes(u.role))return res.status(403).json({error:"Portail réservé Client/Fournisseur"});
+ if(req.method==="PATCH"){
+ if(u.role!=="CLIENT")return res.status(403).json({error:"Reserve au client"});
+ const b=req.body||{};const me2=await prisma.user.findUnique({where:{id:u.sub}});
+ const rec=me2.clientId?await prisma.client.findUnique({where:{id:me2.clientId}}):await prisma.client.findFirst({where:{companyId:u.companyId,email:{equals:me2.email,mode:"insensitive"}}});
+ if(!rec)return res.status(404).json({error:"Fiche client introuvable"});
+ const q=await prisma.quote.findUnique({where:{id:b.id}});
+ if(!q||q.clientId!==rec.id||q.companyId!==u.companyId)return res.status(404).json({error:"Devis introuvable"});
+ if(q.status!=="APPROUVE")return res.status(400).json({error:"Devis deja traite : "+q.status});
+ const upd={};upd.status=b.decision==="ACCEPTE"?"ACCEPTE":"REJETE";
+ const args={};args.where={};args.where.id=q.id;args.data=upd;
+ const quote=await prisma.quote.update(args);
+ return res.json({quote:quote});}
  const me=await prisma.user.findUnique({where:{id:u.sub}});
  const company=await prisma.company.findUnique({where:{id:u.companyId}});
  const rate=company.exchangeRate||2800;
