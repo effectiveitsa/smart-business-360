@@ -6,7 +6,7 @@ export default async function handler(req,res){
  if(req.method==="POST"){
   if(!["CEO","MANAGER","EMPLOYE"].includes(u.role))return res.status(403).json({error:"Réservé à l'équipe interne"});
   const b=req.body||{};let type=b.type==="PO"?"PO":"SO";let amount=+b.amount||0;
-  if(b.quoteId){const quote=await prisma.quote.findUnique({where:{id:b.quoteId},include:{items:true}});b.quoteItems=quote?quote.items:[];if(!quote||quote.companyId!==u.companyId)return res.status(404).json({error:"Devis introuvable"});if(quote.status!=="APPROUVE")return res.status(400).json({error:"Seul un devis approuve peut devenir commande"});const existingOrder=await prisma.order.findUnique({where:{quoteId:b.quoteId}});if(existingOrder)return res.status(409).json({error:"Devis deja converti en commande "+existingOrder.number});type="SO";amount=quote.totalSale;b.clientId=quote.clientId;}
+  if(b.quoteId){const quote=await prisma.quote.findUnique({where:{id:b.quoteId},include:{items:true}});b.quoteItems=quote?quote.items:[];if(!quote||quote.companyId!==u.companyId)return res.status(404).json({error:"Devis introuvable"});if(!["APPROUVE","ACCEPTE"].includes(quote.status))return res.status(400).json({error:"Seul un devis approuve peut devenir commande"});const existingOrder=await prisma.order.findUnique({where:{quoteId:b.quoteId}});if(existingOrder)return res.status(409).json({error:"Devis deja converti en commande "+existingOrder.number});type="SO";amount=quote.totalSale;b.clientId=quote.clientId;}
   if(amount<=0)return res.status(400).json({error:"Montant requis"});
   if(type==="SO"&&!b.clientId)return res.status(400).json({error:"Client requis pour SO"});
   if(type==="PO"&&!b.supplierId)return res.status(400).json({error:"Fournisseur requis pour PO"});
