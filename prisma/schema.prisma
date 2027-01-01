@@ -168,6 +168,7 @@ model Order {
   quoteId String? @unique
   quote Quote? @relation(fields:[quoteId],references:[id])
   invoice Invoice?
+  supplierPayments SupplierPayment[]
   companyId String
   company Company @relation(fields:[companyId],references:[id])
   createdAt DateTime @default(now())
@@ -309,4 +310,16 @@ model Product {
   stock Float @default(0)
   isActive Boolean @default(true)
   createdAt DateTime @default(now())
+}
+
+model SupplierPayment {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields:[orderId],references:[id])
+  companyId String
+  amount Float
+  currency String @default("USD")
+  method PaymentMethod
+  reference String?
+  paidAt DateTime @default(now())
 }
