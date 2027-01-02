@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "Smart Business 360",
   "short_name": "SB360",
   "description": "Gerer, Grandir, Reussir - devis, commandes, factures, Mobile Money.",
@@ -10,7 +10,23 @@
   "background_color": "#0A2342",
   "theme_color": "#0A2342",
   "icons": [
-    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
