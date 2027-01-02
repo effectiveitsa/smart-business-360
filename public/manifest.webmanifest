@@ -3,7 +3,7 @@
   "short_name": "SB360",
   "description": "Gerer, Grandir, Reussir - devis, commandes, factures, Mobile Money.",
   "lang": "fr",
-  "start_url": "/app",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
