@@ -27,8 +27,8 @@ const faqs=[
 ["Puis-je commencer petit?","Oui. Commencez avec les devis et factures, ajoutez départements, approbations et portails quand votre équipe grandit."]];
 export default function Landing(){
  const [showTop,setShowTop]=useState(false);const slides=[["/hero.jpg","Pilotez toute votre entreprise, à 360°."],["/hero-2.jpg","Commandes et livraisons suivies en temps réel."],["/hero-3.jpg","Vendez, facturez et encaissez sans friction."],["/hero-4.jpg","Vos finances claires, partout, à tout moment."]];const [slide,setSlide]=useState(0);
- useEffect(()=>{const t=setInterval(()=>setSlide(s=>(s+1)%4),5000);return ()=>clearInterval(t);},[]);const [sf,setSf]=useState({fullName:"",companyName:"",email:"",phone:"",plan:"Pro",message:""});const [smsg,setSmsg]=useState("");
- async function submitSignup(e){e.preventDefault();setSmsg("Envoi…");const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sf)});const d=await r.json();if(r.ok){setSmsg("✅ Demande reçue! Nous vous contactons sur WhatsApp pour activer votre compte.");setSf({fullName:"",companyName:"",email:"",phone:"",plan:"Pro",message:""});}else setSmsg("⚠️ "+(d.error||"Erreur, réessayez."));}
+ useEffect(()=>{const t=setInterval(()=>setSlide(s=>(s+1)%4),5000);return ()=>clearInterval(t);},[]);const [sf,setSf]=useState({fullName:"",companyName:"",email:"",phone:"",plan:"Business",message:""});const [smsg,setSmsg]=useState("");
+ async function submitSignup(e){e.preventDefault();setSmsg("Envoi…");const r=await fetch("/api/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sf)});const d=await r.json();if(r.ok){setSmsg("✅ Demande reçue! Nous vous contactons sur WhatsApp pour activer votre compte.");setSf({fullName:"",companyName:"",email:"",phone:"",plan:"Business",message:""});}else setSmsg("⚠️ "+(d.error||"Erreur, réessayez."));}
  useEffect(()=>{const f=()=>setShowTop(window.scrollY>500);window.addEventListener('scroll',f);f();return ()=>window.removeEventListener('scroll',f);},[]);
  return <main style={{fontFamily:"Arial,sans-serif",color:NAVY,background:"#fff",margin:0}}>
  <Head><title>Smart Business 360 — Gérer · Grandir · Réussir</title><meta name="description" content="Plateforme de gestion d'entreprise pour la RDC: devis, commandes, factures TVA, Mobile Money, approbations, portails client et fournisseur."/><link rel="icon" href="/favicon.ico"/><link rel="apple-touch-icon" href="/icon-512.png"/></Head>
@@ -67,11 +67,11 @@ export default function Landing(){
   <div className="wrap">
    <p style={{color:GREEN,fontWeight:"bold",letterSpacing:3,fontSize:13,textAlign:"center"}}>TARIFS DE LANCEMENT</p>
    <h2 style={{textAlign:"center",fontSize:36,margin:"8px 0 12px"}}>Un prix simple, en dollars</h2>
-   <p style={{textAlign:"center",color:"#567",margin:"0 auto 42px"}}>Par entreprise, par mois. Sans engagement.</p>
+   <p style={{textAlign:"center",color:"#567",margin:"0 auto 42px"}}>Par entreprise, par mois. Essai gratuit 14 jours, sans carte bancaire. M-Pesa, Airtel Money, Orange Money ou virement. Annuel : 2 mois offerts.</p>
    <div className="grid">
-    {[["Découverte","19",["1 entreprise","3 utilisateurs","Devis, commandes, factures","Paiements Mobile Money","Support WhatsApp"],false],
-      ["Pro","49",["1 entreprise","15 utilisateurs","Tous les modules","Approbations et départements","Portails Client et Fournisseur","Rapports et export CSV"],true],
-      ["Entreprise","99",["Utilisateurs illimités","Tous les modules","Audit et notifications avancés","Accompagnement prioritaire","Formation de votre équipe"],false]].map(p=>
+    {[["Starter","15",["1 entreprise","3 utilisateurs","Devis, commandes, factures","Paiements Mobile Money","Support WhatsApp"],false],
+      ["Business","29",["1 entreprise","10 utilisateurs","Tous les modules","Approbations et départements","Portails Client et Fournisseur","Rapports et export CSV"],true],
+      ["Premium","59",["Utilisateurs illimités","Tous les modules","Audit et notifications avancés","Accompagnement prioritaire","Formation de votre équipe"],false]].map(p=>
      <div key={p[0]} style={{background:p[3]?NAVY:"#fff",color:p[3]?"#fff":NAVY,borderRadius:18,padding:32,boxShadow:"0 8px 28px rgba(10,35,66,.14)",border:p[3]?"none":"1px solid #DCE6F2",position:"relative"}}>
       {p[3]&&<span style={{position:"absolute",top:-14,left:"50%",transform:"translateX(-50%)",background:GREEN,color:"#fff",padding:"5px 16px",borderRadius:20,fontSize:12,fontWeight:"bold",letterSpacing:1}}>POPULAIRE</span>}
       <h3 style={{margin:"4px 0",fontSize:21}}>{p[0]}</h3>
@@ -119,7 +119,7 @@ export default function Landing(){
    <form onSubmit={submitSignup} style={{background:"#fff",borderRadius:18,padding:32,boxShadow:"0 8px 28px rgba(10,35,66,.1)",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16}}>
     {[["Nom complet","fullName","text","Votre nom"],["Nom de l'entreprise","companyName","text","Ex: Kinshasa Trading SARL"],["Email","email","email","vous@entreprise.cd"],["Téléphone WhatsApp","phone","tel","+243 ..."]].map(f=>
      <label key={f[1]} style={{fontSize:14,fontWeight:"bold"}}>{f[0]}<input required type={f[2]} placeholder={f[3]} value={sf[f[1]]} onChange={e=>setSf({...sf,[f[1]]:e.target.value})} style={{display:"block",width:"100%",padding:13,marginTop:7,borderRadius:10,border:"1px solid #D5DEE9",boxSizing:"border-box",fontSize:15}}/></label>)}
-    <label style={{fontSize:14,fontWeight:"bold"}}>Plan choisi<select value={sf.plan} onChange={e=>setSf({...sf,plan:e.target.value})} style={{display:"block",width:"100%",padding:13,marginTop:7,borderRadius:10,border:"1px solid #D5DEE9",boxSizing:"border-box",fontSize:15,background:"#fff"}}><option>Découverte</option><option>Pro</option><option>Entreprise</option></select></label>
+    <label style={{fontSize:14,fontWeight:"bold"}}>Plan choisi<select value={sf.plan} onChange={e=>setSf({...sf,plan:e.target.value})} style={{display:"block",width:"100%",padding:13,marginTop:7,borderRadius:10,border:"1px solid #D5DEE9",boxSizing:"border-box",fontSize:15,background:"#fff"}}><option>Starter</option><option>Business</option><option>Premium</option></select></label>
     <label style={{fontSize:14,fontWeight:"bold"}}>Message (optionnel)<input value={sf.message} onChange={e=>setSf({...sf,message:e.target.value})} placeholder="Votre activité, ville…" style={{display:"block",width:"100%",padding:13,marginTop:7,borderRadius:10,border:"1px solid #D5DEE9",boxSizing:"border-box",fontSize:15}}/></label>
     <div style={{gridColumn:"1/-1"}}>{smsg&&<p style={{background:"#EEF7F0",border:"1px solid #BFE3CC",borderRadius:10,padding:"12px 16px",lineHeight:1.5}}>{smsg}</p>}
     <button className="btn" style={{background:GREEN,color:"#fff",border:"none",cursor:"pointer",width:"100%"}}>Envoyer ma demande d'inscription</button>

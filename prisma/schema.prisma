@@ -63,6 +63,10 @@ model Company {
   idNat String?
   currency String @default("USD")
   exchangeRate Float @default(2800)
+  plan String @default("ESSAI")
+  subscriptionStatus String @default("TRIAL")
+  trialEndsAt DateTime?
+  paidUntil DateTime?
   users User[]
   clients Client[]
   suppliers Supplier[]

@@ -5,7 +5,7 @@ export default async function handler(req,res){
  if(req.method==="POST"){
   const b=req.body||{};const email=String(b.email||"").toLowerCase().trim();
   if(!b.fullName||!b.companyName||!email.includes("@")||!b.phone)return res.status(400).json({error:"Nom, entreprise, email valide et téléphone WhatsApp requis"});
-  if(!["Découverte","Pro","Entreprise"].includes(b.plan))return res.status(400).json({error:"Plan invalide"});
+  if(!["Découverte","Business","Premium"].includes(b.plan))return res.status(400).json({error:"Plan invalide"});
   const user=await prisma.user.findUnique({where:{email}});
   if(user)return res.status(400).json({error:"Un compte existe déjà avec cet email. Connectez-vous."});
   const pending=await prisma.signupRequest.findFirst({where:{email,status:"EN_ATTENTE"}});
@@ -27,7 +27,7 @@ export default async function handler(req,res){
   const exists=await prisma.user.findUnique({where:{email:r.email}});
   if(exists)return res.status(400).json({error:"Email déjà utilisé"});
   const tempPassword="SB360-"+Math.random().toString(36).slice(2,8).toUpperCase()+"!";
-  const company=await prisma.company.create({data:{name:r.companyName,currency:"USD",exchangeRate:2800}});
+  const company=await prisma.company.create({data:{name:r.companyName,currency:"USD",exchangeRate:2800,plan:"ESSAI",subscriptionStatus:"TRIAL",trialEndsAt:new Date(Date.now()+1209600000)}});
   await prisma.user.create({data:{email:r.email,passwordHash:await bcrypt.hash(tempPassword,10),fullName:r.fullName,role:"CEO",companyId:company.id,isActive:true}});
   await prisma.signupRequest.update({where:{id:r.id},data:{status:"APPROUVE",decidedAt:new Date()}});
   await audit(u,"SIGNUP_APPROVED",r.companyName+" "+r.email+" "+r.plan);

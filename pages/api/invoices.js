@@ -1,7 +1,7 @@
 import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";
-import {auth} from "../../lib/auth";
+import {auth} from "../../lib/auth";import {requireActive} from "../../lib/subscription";
 export default async function handler(req,res){
- const inc={client:true,payments:true,order:{select:{id:true,number:true}}};const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
+ const inc={client:true,payments:true,order:{select:{id:true,number:true}}};const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});if(!(await requireActive(req,res,u)))return;
  if(req.method==="GET"){const invoices=await prisma.invoice.findMany({where:{companyId:u.companyId},include:inc,orderBy:{createdAt:"desc"}});return res.json({invoices});}
  if(req.method==="POST"){
   if(!["CEO","MANAGER","EMPLOYE"].includes(u.role))return res.status(403).json({error:"Réservé à l'équipe interne"});

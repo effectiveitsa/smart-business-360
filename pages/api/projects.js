@@ -1,7 +1,7 @@
 import {prisma} from "../../lib/prisma";
-import {auth} from "../../lib/auth";
+import {auth} from "../../lib/auth";import {requireActive} from "../../lib/subscription";
 export default async function handler(req,res){
- const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorise"});
+ const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorise"});if(!(await requireActive(req,res,u)))return;
  if(!["CEO","MANAGER","EMPLOYE"].includes(u.role))return res.status(403).json({error:"Reserve a l equipe interne"});
  if(req.method==="GET"){
   const projects=await prisma.project.findMany({where:{companyId:u.companyId},include:{tasks:{include:{user:{select:{id:true,fullName:true}}},orderBy:{createdAt:"asc"}},department:true},orderBy:{createdAt:"desc"}});
