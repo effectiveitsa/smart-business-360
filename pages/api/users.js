@@ -9,6 +9,7 @@ export default async function handler(req,res){
   const b=req.body||{};const email=String(b.email||"").toLowerCase().trim();
   if(!b.fullName||!email||!b.password||b.password.length<8)return res.status(400).json({error:"Nom, email et mot de passe 8 caractères minimum requis"});
   if(!["CEO","MANAGER","EMPLOYE","FOURNISSEUR","CLIENT"].includes(b.role))return res.status(400).json({error:"Rôle invalide"});
+  const comp=await prisma.company.findUnique({where:{id:u.companyId}});const firstC=await prisma.company.findFirst({orderBy:{createdAt:"asc"}});const limits={ESSAI:10,STARTER:3,BUSINESS:10,PREMIUM:9999};const lim=limits[comp.plan]||3;if(!firstC||firstC.id!==u.companyId){const cnt=await prisma.user.count({where:{companyId:u.companyId,isActive:true}});if(cnt>=lim)return res.status(403).json({error:"Limite du plan "+comp.plan+" atteinte ("+lim+" utilisateurs). Passez au plan sup�rieur sur WhatsApp +1 343-322-6339"});}
   const exists=await prisma.user.findUnique({where:{email}});
   if(exists)return res.status(400).json({error:"Email déjà utilisé"});
   const data={fullName:b.fullName,companyId:u.companyId,role:b.role,isActive:true};
