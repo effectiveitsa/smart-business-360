@@ -8,8 +8,8 @@ const modules = [
   ['Devis & Commandes', 'Contrôle de marge automatique : une vente à perte est bloquée avant validation.'],
   ['Facturation normalisée', 'Factures conformes DGI, TVA 16%, suivi Fiscalisée / En attente.'],
   ['Paiements', 'USD et CDF, M-Pesa, Airtel Money et Orange Money, rapprochés à la facture.'],
-  ['Approbations', 'Le CEO et les managers valident les décisions sensibles, avec traçabilité complète.'],
-  ['Tableaux de bord', '5 portails dédiés : CEO, Manager, Employé, Fournisseur et Client.'],
+  ['Approbations', 'Le DG et les managers valident les décisions sensibles, avec traçabilité complète.'],
+  ['Tableaux de bord', '5 portails dédiés : DG, Manager, Employé, Fournisseur et Client.'],
 ];
 
 const values = [

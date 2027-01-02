@@ -5,24 +5,24 @@ import Head from 'next/head';
 import {useState,useEffect} from 'react';
 const NAVY="#0A2342",BLUE="#1565D8",GREEN="#2E9E5B",BG="#F4F7FB";
 const modules=[
-["🧾","Devis intelligents","Créez un devis, la marge est calculée automatiquement. Marge saine approuvée, marge faible envoyée en validation CEO."],
+["🧾","Devis intelligents","Créez un devis, la marge est calculée automatiquement. Marge saine approuvée, marge faible envoyée en validation DG."],
 ["🛒","Commandes clients & fournisseurs","Du devis à la commande de vente et d'achat, suivi des livraisons jusqu'à la réception."],
 ["💰","Factures & TVA RDC","Facturation HT, TVA 16%, 8%, 5%, 1% ou 0%, TTC automatique, en USD et CDF au taux de votre entreprise."],
 ["📱","Paiements Mobile Money","M-Pesa, Orange Money, Airtel Money, banque ou espèces. Reste à payer suivi en temps réel."],
-["✅","Approbations & décisions","Demandes d'achat, budget et dépenses validées par le Manager ou le CEO, avec notification immédiate."],
+["✅","Approbations & décisions","Demandes d'achat, budget et dépenses validées par le Manager ou le DG, avec notification immédiate."],
 ["🏢","Départements & budgets","Commercial, Finance et vos départements, chacun avec son budget et son responsable."],
 ["👥","Portails Client & Fournisseur","Vos clients voient leurs commandes et factures. Vos fournisseurs voient leurs commandes et livraisons."],
 ["🔔","Notifications & audit","Chaque action importante est notifiée et tracée: qui a fait quoi, et quand."],
 ["📊","Rapports & finances","Chiffre d'affaires, encaissé, reste à recouvrer, export CSV pour votre comptabilité."]];
 const roles=[
-["👑","CEO","Vision globale, KPI, finances, décisions finales, audit complet."],
+["👑","DG","Vision globale, KPI, finances, décisions finales, audit complet."],
 ["🧭","Manager","Équipe, départements, approbations, opérations quotidiennes."],
 ["💼","Employé","Devis, commandes, clients, tâches de son département."],
 ["🚚","Fournisseur","Ses commandes d'achat, livraisons et paiements reçus."],
 ["🤝","Client","Ses devis, commandes, factures et paiements, en toute transparence."]];
 const faqs=[
 ["Smart Business 360 est-il adapté à la RDC?","Oui: TVA congolaise, USD et CDF avec taux configurable, Mobile Money, RCCM, NIF et ID Nat sur votre profil entreprise."],
-["Qui peut se connecter?","Cinq rôles: CEO, Manager, Employé, Fournisseur et Client. Chacun voit uniquement ce qui le concerne."],
+["Qui peut se connecter?","Cinq rôles: DG, Manager, Employé, Fournisseur et Client. Chacun voit uniquement ce qui le concerne."],
 ["Mes données sont-elles en sécurité?","Connexion protégée, mots de passe chiffrés, journal d'audit de chaque action sensible, base de données cloud sauvegardée."],
 ["Puis-je commencer petit?","Oui. Commencez avec les devis et factures, ajoutez départements, approbations et portails quand votre équipe grandit."]];
 export default function Landing(){
@@ -101,7 +101,7 @@ export default function Landing(){
   <div className="wrap">
    <h2 style={{textAlign:"center",fontSize:36,margin:"0 0 42px"}}>Comment ça marche</h2>
    <div className="grid">
-    {[["1","Créez votre entreprise","RCCM, NIF, ID Nat, devise et taux USD/CDF. Votre identité apparaît sur vos documents."],["2","Invitez votre équipe","CEO, Manager, Employés, et liez vos clients et fournisseurs à leurs portails."],["3","Vendez et encaissez","Devis, commande, facture TVA, paiement Mobile Money, rapports en temps réel."]].map(s=><div key={s[0]} style={{background:"#fff",borderRadius:16,padding:28,textAlign:"center",boxShadow:"0 4px 18px rgba(10,35,66,.07)"}}><div style={{width:54,height:54,borderRadius:"50%",background:BLUE,color:"#fff",fontSize:24,fontWeight:"bold",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto"}}>{s[0]}</div><h3>{s[1]}</h3><p style={{color:"#567",lineHeight:1.55}}>{s[2]}</p></div>)}
+    {[["1","Créez votre entreprise","RCCM, NIF, ID Nat, devise et taux USD/CDF. Votre identité apparaît sur vos documents."],["2","Invitez votre équipe","DG, Manager, Employés, et liez vos clients et fournisseurs à leurs portails."],["3","Vendez et encaissez","Devis, commande, facture TVA, paiement Mobile Money, rapports en temps réel."]].map(s=><div key={s[0]} style={{background:"#fff",borderRadius:16,padding:28,textAlign:"center",boxShadow:"0 4px 18px rgba(10,35,66,.07)"}}><div style={{width:54,height:54,borderRadius:"50%",background:BLUE,color:"#fff",fontSize:24,fontWeight:"bold",display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto"}}>{s[0]}</div><h3>{s[1]}</h3><p style={{color:"#567",lineHeight:1.55}}>{s[2]}</p></div>)}
    </div>
    <div style={{background:NAVY,borderRadius:20,color:"#fff",padding:"44px 34px",marginTop:52,textAlign:"center"}}>
     <h2 style={{fontSize:32,margin:"0 0 12px"}}>Prêt à gérer, grandir et réussir?</h2>
@@ -115,7 +115,7 @@ export default function Landing(){
   <div className="wrap" style={{maxWidth:760}}>
    <p style={{color:GREEN,fontWeight:"bold",letterSpacing:3,fontSize:13,textAlign:"center"}}>S'INSCRIRE</p>
    <h2 style={{textAlign:"center",fontSize:36,margin:"8px 0 12px"}}>Créez votre espace Smart Business 360</h2>
-   <p style={{textAlign:"center",color:"#567",lineHeight:1.55,margin:"0 auto 34px"}}>Remplissez le formulaire, nous vérifions votre demande et nous vous contactons sur WhatsApp pour activer votre entreprise et votre compte CEO.</p>
+   <p style={{textAlign:"center",color:"#567",lineHeight:1.55,margin:"0 auto 34px"}}>Remplissez le formulaire, nous vérifions votre demande et nous vous contactons sur WhatsApp pour activer votre entreprise et votre compte DG.</p>
    <form onSubmit={submitSignup} style={{background:"#fff",borderRadius:18,padding:32,boxShadow:"0 8px 28px rgba(10,35,66,.1)",display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16}}>
     {[["Nom complet","fullName","text","Votre nom"],["Nom de l'entreprise","companyName","text","Ex: Kinshasa Trading SARL"],["Email","email","email","vous@entreprise.cd"],["Téléphone WhatsApp","phone","tel","+243 ..."]].map(f=>
      <label key={f[1]} style={{fontSize:14,fontWeight:"bold"}}>{f[0]}<input required type={f[2]} placeholder={f[3]} value={sf[f[1]]} onChange={e=>setSf({...sf,[f[1]]:e.target.value})} style={{display:"block",width:"100%",padding:13,marginTop:7,borderRadius:10,border:"1px solid #D5DEE9",boxSizing:"border-box",fontSize:15}}/></label>)}
@@ -129,7 +129,7 @@ export default function Landing(){
  </section>
  <section id="faq" style={{padding:"76px 0"}}>
   <div className="wrap" style={{maxWidth:820}}>
-   <h2 style={{textAlign:"center",fontSize:36,margin:"0 0 34px"}}>Questions fréquentes</h2>
+   <h2 style={{textAlign:"center",fontSize:36,margin:"0 0 34px"}}>Foire aux questions</h2>
    {faqs.map(f=><details key={f[0]}><summary>{f[0]}</summary><p style={{color:"#567",lineHeight:1.6}}>{f[1]}</p></details>)}
   </div>
  </section>
