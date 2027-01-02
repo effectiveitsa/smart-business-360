@@ -1,6 +1,6 @@
 import Head from "next/head";
 const S=[
-["1. Qui sommes-nous","Smart Business 360 est une plateforme de gestion d\u0027entreprise \u00e9dit\u00e9e par Effective IT. Contact : ?entity-WhatsApp�canonical_name=WhatsApp? +1 343-322-6339."],
+["1. Qui sommes-nous","Smart Business 360 est une plateforme de gestion d\u0027entreprise \u00e9dit\u00e9e par Effective IT. Contact WhatsApp +1 343-322-6339."],
 ["2. Donn\u00e9es collect\u00e9es","Compte : nom, email, t\u00e9l\u00e9phone, entreprise (RCCM, NIF, ID Nat). Donn\u00e9es m\u00e9tier que vous saisissez : clients, fournisseurs, produits, devis, commandes, factures, paiements, projets. Journal d\u0027audit des actions importantes."],
 ["3. Utilisation","Vos donn\u00e9es servent uniquement \u00e0 faire fonctionner votre espace de gestion, g\u00e9n\u00e9rer vos documents et assurer le support. Nous ne vendons pas vos donn\u00e9es et ne les utilisons pas pour la publicit\u00e9."],
 ["4. Isolation","Chaque entreprise est isol\u00e9e : vos donn\u00e9es ne sont visibles que par les utilisateurs de votre entreprise, selon leur r\u00f4le."],
