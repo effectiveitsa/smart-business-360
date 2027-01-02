@@ -11,4 +11,4 @@ Open http://localhost:3000
 
 ## Production
 
-Domaine officiel : https://smartbusiness.net
+Domaine officiel : https://smartbusiness360.net
