@@ -1,8 +1,8 @@
 import {prisma} from "../../lib/prisma";import jwt from "jsonwebtoken";
-import {auth} from "../../lib/auth";
+import {auth} from "../../lib/auth";import {requireActive} from "../../lib/subscription";
 const r2=n=>Math.round(n*100)/100;
 export default async function handler(req,res){
- const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});
+ const u=await auth(req);if(!u)return res.status(401).json({error:"Non autorisé"});if(!(await requireActive(req,res,u)))return;
  if(!["CLIENT","FOURNISSEUR"].includes(u.role))return res.status(403).json({error:"Portail réservé Client/Fournisseur"});
  if(req.method==="PATCH"){
  if(u.role!=="CLIENT")return res.status(403).json({error:"Reserve au client"});
