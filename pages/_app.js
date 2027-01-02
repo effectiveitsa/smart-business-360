@@ -8,5 +8,5 @@ export default function App({Component,pageProps}){
   return ()=>window.removeEventListener("beforeinstallprompt",h);
  },[]);
  async function install(){if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;setPromptEvent(null);}
- return <><Component {...pageProps}/>{promptEvent&&<button onClick={install} style={{position:"fixed",bottom:18,left:18,zIndex:9999,background:"rgba(22,163,74,0.72)",backdropFilter:"blur(6px)",WebkitBackdropFilter:"blur(6px)",color:"#fff",border:"none",padding:"14px 20px",borderRadius:30,fontWeight:"bold",fontSize:15,boxShadow:"0 8px 24px rgba(0,0,0,.3)",cursor:"pointer"}}>?? Installer l'app SB360</button>}</>;
+ return <><Component {...pageProps}/>{promptEvent&&<button onClick={install} style={{position:"fixed",bottom:18,left:18,zIndex:9999,background:"rgba(22,163,74,0.45)",backdropFilter:"blur(6px)",WebkitBackdropFilter:"blur(6px)",color:"#fff",border:"none",padding:"14px 20px",borderRadius:30,fontWeight:"bold",fontSize:15,boxShadow:"0 8px 24px rgba(0,0,0,.3)",cursor:"pointer"}}>Installer SB360</button>}</>;
 }
